@@ -1,0 +1,380 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Detalle Auditoría | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'auditorias' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Auditorías
+
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <div class="d-flex align-items-center gap-2">
+
+            <h2 class="mb-0">
+                AUD-017
+            </h2>
+
+            <span class="badge bg-warning text-dark">
+                En ejecución
+            </span>
+
+        </div>
+
+        <p class="text-muted mt-2 mb-0">
+            Auditoría del sistema de calidad
+        </p>
+
+    </div>
+
+
+    <div class="d-flex gap-2">
+
+        <a href="{% url 'hallazgos_auditoria' %}"
+           class="btn btn-warning">
+
+            <i class="bi bi-clipboard-plus me-1"></i>
+            Gestionar hallazgos
+
+        </a>
+
+        <a href="{% url 'editar_auditoria' %}"
+           class="btn btn-outline-primary">
+
+            <i class="bi bi-pencil me-1"></i>
+            Editar
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5>
+                    Información general
+                </h5>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <small class="text-muted">
+                            Proceso evaluado
+                        </small>
+
+                        <p class="fw-bold">
+                            Calidad
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <small class="text-muted">
+                            Responsable
+                        </small>
+
+                        <p class="fw-bold">
+                            María González
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <small class="text-muted">
+                            Fecha
+                        </small>
+
+                        <p class="fw-bold">
+                            07/12/2026
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <small class="text-muted">
+                            Hora
+                        </small>
+
+                        <p class="fw-bold">
+                            08:00
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-12">
+
+                        <small class="text-muted">
+                            Objetivo
+                        </small>
+
+                        <p>
+                            Verificar el cumplimiento de los procedimientos
+                            establecidos dentro del sistema de gestión de calidad.
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-12">
+
+                        <small class="text-muted">
+                            Criterios de auditoría
+                        </small>
+
+                        <p class="mb-0">
+                            Procedimientos internos, registros de calidad y
+                            requisitos establecidos para el proceso.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- OBSERVACIONES -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5>
+                    Observaciones
+                </h5>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <p class="mb-0">
+                    Se revisaron los registros correspondientes al período
+                    seleccionado y se identificaron oportunidades de mejora
+                    que requieren documentación mediante hallazgos.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESUMEN -->
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5>
+                    Resumen de hallazgos
+                </h5>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="d-flex justify-content-between mb-3">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+                        3
+                    </strong>
+
+                </div>
+
+
+                <div class="d-flex justify-content-between mb-3">
+
+                    <span>
+                        No conformidades
+                    </span>
+
+                    <span class="badge bg-danger">
+                        1
+                    </span>
+
+                </div>
+
+
+                <div class="d-flex justify-content-between mb-3">
+
+                    <span>
+                        Observaciones
+                    </span>
+
+                    <span class="badge bg-warning text-dark">
+                        1
+                    </span>
+
+                </div>
+
+
+                <div class="d-flex justify-content-between">
+
+                    <span>
+                        Oportunidades de mejora
+                    </span>
+
+                    <span class="badge bg-primary">
+                        1
+                    </span>
+
+                </div>
+
+
+                <hr>
+
+
+                <a href="{% url 'hallazgos_auditoria' %}"
+                   class="btn btn-outline-primary w-100">
+
+                    Ver hallazgos
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h5>
+                    Estado de la auditoría
+                </h5>
+
+                <p class="text-muted">
+                    La evaluación se encuentra actualmente en ejecución.
+                </p>
+
+
+                <button type="button"
+                        class="btn btn-success w-100"
+                        data-bs-toggle="modal"
+                        data-bs-target="#finalizarAuditoria">
+
+                    <i class="bi bi-check-circle me-1"></i>
+                    Finalizar auditoría
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="modal fade"
+     id="finalizarAuditoria"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Finalizar auditoría
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <p>
+                    La auditoría será marcada como completada.
+                </p>
+
+                <label class="form-label">
+                    Comentario final
+                </label>
+
+                <textarea class="form-control"
+                          rows="3"
+                          placeholder="Observaciones finales de la auditoría"></textarea>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-success"
+                        data-bs-dismiss="modal">
+
+                    Confirmar finalización
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,510 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Configuración de IA | MIP
+{% endblock %}
+
+{% block content %}
+
+<!-- VOLVER -->
+<div class="mb-4">
+
+    <a href="{% url 'analisis_inteligente' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Análisis Inteligente
+
+    </a>
+
+</div>
+
+
+<!-- ENCABEZADO -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Configuración de Inteligencia Artificial
+        </h2>
+
+        <p class="text-muted mb-0">
+            Defina la información histórica y los atributos que serán utilizados para el análisis.
+        </p>
+
+    </div>
+
+    <span class="badge bg-primary fs-6">
+        Configuración activa
+    </span>
+
+</div>
+
+
+<div class="row g-4">
+
+
+    <!-- ==========================================
+         FUENTES DE DATOS
+    =========================================== -->
+
+    <div class="col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="fs-3 text-primary">
+                        <i class="bi bi-database"></i>
+                    </div>
+
+                    <div>
+
+                        <h5 class="mb-1">
+                            Fuentes de datos
+                        </h5>
+
+                        <small class="text-muted">
+                            Información histórica disponible para el modelo.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+
+                <!-- NO CONFORMIDADES -->
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check form-switch">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="fuenteNC"
+                            checked>
+
+                        <label
+                            class="form-check-label fw-bold"
+                            for="fuenteNC">
+
+                            No Conformidades históricas
+
+                        </label>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Casos registrados anteriormente en el sistema.
+                    </small>
+
+                </div>
+
+
+                <!-- INSPECCIONES -->
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check form-switch">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="fuenteInspecciones"
+                            checked>
+
+                        <label
+                            class="form-check-label fw-bold"
+                            for="fuenteInspecciones">
+
+                            Inspecciones de calidad
+
+                        </label>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Información relacionada con inspecciones realizadas.
+                    </small>
+
+                </div>
+
+
+                <!-- AUDITORÍAS -->
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check form-switch">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="fuenteAuditorias"
+                            checked>
+
+                        <label
+                            class="form-check-label fw-bold"
+                            for="fuenteAuditorias">
+
+                            Auditorías
+
+                        </label>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Hallazgos registrados durante auditorías de calidad.
+                    </small>
+
+                </div>
+
+
+                <!-- EQUIPOS -->
+
+                <div class="border rounded p-3">
+
+                    <div class="form-check form-switch">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="fuenteEquipos">
+
+                        <label
+                            class="form-check-label fw-bold"
+                            for="fuenteEquipos">
+
+                            Equipos de medición
+
+                        </label>
+
+                    </div>
+
+                    <small class="text-muted">
+                        Información relacionada con equipos y calibraciones.
+                    </small>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         ATRIBUTOS DE ENTRENAMIENTO
+    =========================================== -->
+
+    <div class="col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="fs-3 text-primary">
+                        <i class="bi bi-sliders"></i>
+                    </div>
+
+                    <div>
+
+                        <h5 class="mb-1">
+                            Atributos de análisis
+                        </h5>
+
+                        <small class="text-muted">
+                            Variables consideradas durante el análisis.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="atributoDescripcion"
+                            checked>
+
+                        <label
+                            class="form-check-label"
+                            for="atributoDescripcion">
+
+                            Descripción de la No Conformidad
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="atributoProceso"
+                            checked>
+
+                        <label
+                            class="form-check-label"
+                            for="atributoProceso">
+
+                            Proceso relacionado
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="atributoTipo"
+                            checked>
+
+                        <label
+                            class="form-check-label"
+                            for="atributoTipo">
+
+                            Tipo de No Conformidad
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="atributoPrioridad"
+                            checked>
+
+                        <label
+                            class="form-check-label"
+                            for="atributoPrioridad">
+
+                            Prioridad
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div class="border rounded p-3">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="atributoFecha">
+
+                        <label
+                            class="form-check-label"
+                            for="atributoFecha">
+
+                            Fecha de registro
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ==========================================
+     RESUMEN DE CONFIGURACIÓN
+=========================================== -->
+
+<div class="card border-0 shadow-sm mt-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Resumen de configuración
+        </h5>
+
+        <small class="text-muted">
+            Información actualmente disponible para el análisis inteligente.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="row text-center">
+
+
+            <div class="col-md-4">
+
+                <h3 class="text-primary">
+                    248
+                </h3>
+
+                <small class="text-muted">
+                    No Conformidades históricas
+                </small>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <h3 class="text-primary">
+                    3
+                </h3>
+
+                <small class="text-muted">
+                    Fuentes activas
+                </small>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <h3 class="text-primary">
+                    4
+                </h3>
+
+                <small class="text-muted">
+                    Atributos seleccionados
+                </small>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- BOTONES -->
+
+<div class="d-flex justify-content-end gap-2 mt-4">
+
+    <a href="{% url 'analisis_inteligente' %}"
+       class="btn btn-outline-secondary">
+
+        Cancelar
+
+    </a>
+
+
+    <button
+        type="button"
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#modalConfiguracion">
+
+        <i class="bi bi-floppy me-1"></i>
+
+        Guardar configuración
+
+    </button>
+
+</div>
+
+
+
+<!-- ==========================================
+     MODAL
+=========================================== -->
+
+<div class="modal fade"
+     id="modalConfiguracion"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Configuración guardada
+                </h4>
+
+                <p class="text-muted">
+                    Las fuentes de datos y los atributos seleccionados
+                    fueron configurados correctamente.
+                </p>
+
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

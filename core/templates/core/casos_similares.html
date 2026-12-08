@@ -1,0 +1,624 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Casos Similares | MIP
+{% endblock %}
+
+{% block content %}
+
+<!-- VOLVER -->
+<div class="mb-4">
+    <a href="{% url 'analisis_inteligente' %}"
+       class="text-decoration-none">
+        <i class="bi bi-arrow-left"></i>
+        Volver a Análisis Inteligente
+    </a>
+</div>
+
+
+<!-- ENCABEZADO -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">Análisis de Casos Similares</h2>
+
+        <p class="text-muted mb-0">
+            Compare una No Conformidad con los casos históricos registrados en el sistema.
+        </p>
+    </div>
+
+    <span class="badge bg-success fs-6">
+        <i class="bi bi-cpu me-1"></i>
+        Modelo v1.3
+    </span>
+
+</div>
+
+
+<!-- SELECCIÓN DEL CASO -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Seleccionar No Conformidad
+        </h5>
+
+        <small class="text-muted">
+            Seleccione el caso que desea comparar con la información histórica.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <div class="row align-items-end">
+
+            <div class="col-md-8">
+
+                <label class="form-label">
+                    No Conformidad
+                </label>
+
+                <select class="form-select">
+
+                    <option>
+                        NC-001 - Dimensión fuera de tolerancia
+                    </option>
+
+                    <option>
+                        NC-002 - Acabado superficial incorrecto
+                    </option>
+
+                    <option>
+                        NC-003 - Error en documentación de pieza
+                    </option>
+
+                    <option selected>
+                        NC-021 - Diámetro de pieza fuera de tolerancia
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <button type="button"
+                        class="btn btn-primary w-100"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalAnalisis">
+
+                    <i class="bi bi-search me-1"></i>
+                    Analizar casos similares
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CASO ANALIZADO -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h5 class="mb-1">
+                    Caso analizado
+                </h5>
+
+                <small class="text-muted">
+                    Información utilizada para realizar la comparación.
+                </small>
+            </div>
+
+            <span class="badge bg-danger">
+                Abierta
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <small class="text-muted">
+                    Código
+                </small>
+
+                <p class="fw-bold mb-3">
+                    NC-021
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <small class="text-muted">
+                    Proceso
+                </small>
+
+                <p class="fw-bold mb-3">
+                    Producción
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <small class="text-muted">
+                    Tipo
+                </small>
+
+                <p class="fw-bold mb-3">
+                    Producto
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <small class="text-muted">
+                    Prioridad
+                </small>
+
+                <p class="mb-3">
+                    <span class="badge bg-warning text-dark">
+                        Media
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <small class="text-muted">
+            Descripción
+        </small>
+
+        <p class="mb-0">
+            Durante la inspección final se detectó que el diámetro de una
+            pieza mecanizada se encuentra fuera del rango de tolerancia
+            establecido en las especificaciones.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- RESUMEN DEL ANÁLISIS -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <div class="fs-2 text-primary mb-2">
+                    <i class="bi bi-files"></i>
+                </div>
+
+                <h3 class="mb-1">
+                    4
+                </h3>
+
+                <small class="text-muted">
+                    Casos similares encontrados
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <div class="fs-2 text-success mb-2">
+                    <i class="bi bi-bar-chart"></i>
+                </div>
+
+                <h3 class="mb-1">
+                    92%
+                </h3>
+
+                <small class="text-muted">
+                    Mayor nivel de similitud
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body text-center">
+
+                <div class="fs-2 text-warning mb-2">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+
+                <h3 class="mb-1">
+                    Producción
+                </h3>
+
+                <small class="text-muted">
+                    Proceso más relacionado
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RESULTADOS -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Casos históricos similares
+        </h5>
+
+        <small class="text-muted">
+            Resultados encontrados mediante la comparación con la información histórica.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <!-- CASO 1 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        NC-014 - Diámetro exterior fuera de tolerancia
+                    </h5>
+
+                    <small class="text-muted">
+                        Registrada el 14/10/2026
+                    </small>
+
+                </div>
+
+                <span class="badge bg-success fs-6">
+                    92% similar
+                </span>
+
+            </div>
+
+
+            <p>
+                Durante el control dimensional se identificó una variación
+                en el diámetro exterior de una pieza mecanizada.
+            </p>
+
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <small class="text-muted">Proceso</small>
+                    <p class="mb-0 fw-bold">Producción</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Tipo</small>
+                    <p class="mb-0 fw-bold">Producto</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Prioridad</small>
+                    <p class="mb-0">Media</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Estado</small>
+                    <p class="mb-0">
+                        <span class="badge bg-success">
+                            Cerrada
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CASO 2 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        NC-009 - Medida de pieza fuera de especificación
+                    </h5>
+
+                    <small class="text-muted">
+                        Registrada el 21/09/2026
+                    </small>
+
+                </div>
+
+                <span class="badge bg-primary fs-6">
+                    86% similar
+                </span>
+
+            </div>
+
+
+            <p>
+                Se detectó una diferencia dimensional durante la inspección
+                de una pieza correspondiente al proceso de producción.
+            </p>
+
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <small class="text-muted">Proceso</small>
+                    <p class="mb-0 fw-bold">Producción</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Tipo</small>
+                    <p class="mb-0 fw-bold">Producto</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Prioridad</small>
+                    <p class="mb-0">Alta</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Estado</small>
+                    <p class="mb-0">
+                        <span class="badge bg-success">
+                            Cerrada
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CASO 3 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        NC-006 - Variación dimensional en pieza mecanizada
+                    </h5>
+
+                    <small class="text-muted">
+                        Registrada el 03/08/2026
+                    </small>
+
+                </div>
+
+                <span class="badge bg-primary fs-6">
+                    79% similar
+                </span>
+
+            </div>
+
+
+            <p>
+                Durante una inspección se identificó una variación en las
+                dimensiones registradas para una pieza mecanizada.
+            </p>
+
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <small class="text-muted">Proceso</small>
+                    <p class="mb-0 fw-bold">Inspección</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Tipo</small>
+                    <p class="mb-0 fw-bold">Producto</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Prioridad</small>
+                    <p class="mb-0">Media</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Estado</small>
+                    <p class="mb-0">
+                        <span class="badge bg-success">
+                            Cerrada
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CASO 4 -->
+        <div class="border rounded p-4">
+
+            <div class="d-flex justify-content-between align-items-start mb-3">
+
+                <div>
+
+                    <h5 class="mb-1">
+                        NC-003 - Diferencia en medida registrada
+                    </h5>
+
+                    <small class="text-muted">
+                        Registrada el 11/07/2026
+                    </small>
+
+                </div>
+
+                <span class="badge bg-secondary fs-6">
+                    71% similar
+                </span>
+
+            </div>
+
+
+            <p>
+                Se identificó una diferencia entre la medida esperada y
+                la obtenida durante el proceso de verificación.
+            </p>
+
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <small class="text-muted">Proceso</small>
+                    <p class="mb-0 fw-bold">Calidad</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Tipo</small>
+                    <p class="mb-0 fw-bold">Producto</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Prioridad</small>
+                    <p class="mb-0">Baja</p>
+                </div>
+
+                <div class="col-md-3">
+                    <small class="text-muted">Estado</small>
+                    <p class="mb-0">
+                        <span class="badge bg-success">
+                            Cerrada
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACLARACIÓN -->
+<div class="alert alert-light border">
+
+    <div class="d-flex gap-3">
+
+        <div class="fs-4 text-primary">
+            <i class="bi bi-info-circle"></i>
+        </div>
+
+        <div>
+
+            <strong>
+                Resultado de apoyo al análisis
+            </strong>
+
+            <p class="mb-0 mt-1 text-muted">
+                Los resultados muestran casos históricos con características
+                similares. El sistema no determina la causa ni define acciones
+                correctivas sobre la No Conformidad.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL -->
+<div class="modal fade"
+     id="modalAnalisis"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Análisis completado
+                </h4>
+
+                <p class="text-muted">
+                    Se encontraron 4 casos históricos con características similares a NC-021.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Ver resultados
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,305 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Asignar Capacitación | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'capacitaciones' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Capacitaciones
+
+    </a>
+
+</div>
+
+
+<div class="mb-4">
+
+    <h2 class="mb-1">
+        Asignar Capacitación
+    </h2>
+
+    <p class="text-muted">
+        Asigne la capacitación a un colaborador y establezca su fecha límite.
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    Datos de la Asignación
+                </h5>
+
+                <small class="text-muted">
+                    CAP-024 · Interpretación de planos
+                </small>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Colaborador
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected disabled>
+                                Seleccione
+                            </option>
+
+                            <option>Andrea Vargas</option>
+                            <option>José Ramírez</option>
+                            <option>Luis Hernández</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Fecha límite
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               value="2026-12-15">
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+                            Observaciones
+                        </label>
+
+                        <textarea class="form-control"
+                                  rows="3"
+                                  placeholder="Información adicional sobre la asignación"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <!-- RELACIÓN CON ACCIÓN CORRECTIVA -->
+
+                <h5 class="mb-1">
+                    Acción Correctiva Relacionada
+                </h5>
+
+                <p class="text-muted">
+                    La capacitación puede asociarse a una acción correctiva para mantener su trazabilidad.
+                </p>
+
+
+                <div class="form-check form-switch mb-3">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="accionCorrectiva"
+                           checked>
+
+                    <label class="form-check-label"
+                           for="accionCorrectiva">
+
+                        Relacionar con acción correctiva
+
+                    </label>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-5">
+
+                        <label class="form-label">
+                            No Conformidad
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                NC-024
+                            </option>
+
+                            <option>NC-021</option>
+                            <option>NC-019</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-7">
+
+                        <label class="form-label">
+                            Acción correctiva
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                AC-011 · Capacitación en interpretación de planos
+                            </option>
+
+                            <option>
+                                AC-009 · Reforzar control dimensional
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a href="{% url 'capacitaciones' %}"
+                       class="btn btn-light">
+                        Cancelar
+                    </a>
+
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#asignacionRegistrada">
+
+                        <i class="bi bi-person-check me-1"></i>
+                        Asignar capacitación
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h5>
+                    CAP-024
+                </h5>
+
+                <p class="text-muted">
+                    Interpretación de planos
+                </p>
+
+                <hr>
+
+                <small class="text-muted">
+                    Área
+                </small>
+
+                <p class="fw-bold">
+                    Producción
+                </p>
+
+                <small class="text-muted">
+                    Responsable
+                </small>
+
+                <p class="fw-bold">
+                    Carlos Rodríguez
+                </p>
+
+                <small class="text-muted">
+                    Duración
+                </small>
+
+                <p class="fw-bold">
+                    4 horas
+                </p>
+
+                <small class="text-muted">
+                    Estado
+                </small>
+
+                <p>
+                    <span class="badge bg-primary">
+                        Programada
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="modal fade"
+     id="asignacionRegistrada"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-person-check-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Capacitación asignada
+                </h4>
+
+                <p class="text-muted">
+                    La capacitación fue asignada correctamente al colaborador.
+                </p>
+
+                <a href="{% url 'capacitaciones' %}"
+                   class="btn btn-primary">
+                    Continuar
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Editar Inspección | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'inspecciones' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Inspecciones
+
+    </a>
+
+</div>
+
+
+<div class="mb-4">
+
+    <h2 class="mb-1">
+        Editar Inspección
+    </h2>
+
+    <p class="text-muted">
+        Actualice la información registrada para la inspección INS-034.
+    </p>
+
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <div class="d-flex justify-content-between">
+
+            <div>
+
+                <h5 class="mb-1">
+                    INS-034
+                </h5>
+
+                <small class="text-muted">
+                    Pieza PZ-1043
+                </small>
+
+            </div>
+
+            <span class="badge bg-warning text-dark">
+                En proceso
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    ID de pieza
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       value="PZ-1043">
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Fecha
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       value="2026-12-05">
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Inspector
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        Andrea Vargas
+                    </option>
+
+                    <option>
+                        José Ramírez
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Tipo de inspección
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        Inspección dimensional
+                    </option>
+
+                    <option>
+                        Inspección visual
+                    </option>
+
+                    <option>
+                        Inspección final
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Estado
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        En proceso
+                    </option>
+
+                    <option>
+                        Finalizada
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-12">
+
+                <label class="form-label">
+                    Observaciones
+                </label>
+
+                <textarea class="form-control"
+                          rows="4">Inspección dimensional pendiente de completar las mediciones finales.</textarea>
+
+            </div>
+
+        </div>
+
+
+        <hr class="my-4">
+
+
+        <div class="d-flex justify-content-end gap-2">
+
+            <a href="{% url 'inspecciones' %}"
+               class="btn btn-light">
+
+                Cancelar
+
+            </a>
+
+
+            <button class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#guardarCambios">
+
+                <i class="bi bi-check-lg me-1"></i>
+                Guardar cambios
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="modal fade"
+     id="guardarCambios"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Inspección actualizada
+                </h4>
+
+                <p class="text-muted">
+                    Los datos de la inspección fueron actualizados correctamente.
+                </p>
+
+                <a href="{% url 'inspecciones' %}"
+                   class="btn btn-primary">
+
+                    Volver a Inspecciones
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

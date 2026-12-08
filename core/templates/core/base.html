@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Sistema de Calidad | MIP
+        {% endblock %}
+    </title>
+
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f7fa;
+            color: #212529;
+        }
+
+
+        /* ==================================================
+           SIDEBAR
+        ================================================== */
+
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #0b1f3a;
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+
+        .sidebar-header {
+            padding: 25px 22px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+
+
+        .sidebar-header h4 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+
+        .sidebar-header small {
+            color: #adb5bd;
+        }
+
+
+        .sidebar-section {
+            padding: 22px 18px 8px 18px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #8391a5;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+        }
+
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d6dce5;
+            text-decoration: none;
+            padding: 11px 20px;
+            margin: 3px 10px;
+            border-radius: 7px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+
+        .sidebar a:hover {
+            background-color: rgba(255,255,255,0.10);
+            color: white;
+        }
+
+
+        .sidebar a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+
+        /* ==================================================
+           CONTENIDO
+        ================================================== */
+
+        .main-wrapper {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+
+
+        /* ==================================================
+           TOPBAR
+        ================================================== */
+
+        .topbar {
+            height: 70px;
+            background-color: white;
+            border-bottom: 1px solid #e7e9ed;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+
+        .topbar-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #344054;
+        }
+
+
+        /* ==================================================
+           USUARIO
+        ================================================== */
+
+        .user-selector {
+            position: relative;
+        }
+
+
+        .user-button {
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+
+        .user-button:hover {
+            background-color: #f2f4f7;
+        }
+
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+
+        .user-data {
+            line-height: 1.2;
+            text-align: left;
+            min-width: 145px;
+        }
+
+
+        .user-data strong {
+            display: block;
+            font-size: 14px;
+        }
+
+
+        .user-data small {
+            color: #6c757d;
+            font-size: 12px;
+        }
+
+
+        .dropdown-user {
+            width: 330px;
+            padding: 8px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+
+        .dropdown-user-title {
+            padding: 10px 12px 8px 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #667085;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+
+        .user-option {
+            width: 100%;
+            border: none;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+
+        .user-option:hover {
+            background-color: #f5f7fa;
+        }
+
+
+        .option-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #e7f0ff;
+            color: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+
+        .option-info strong {
+            display: block;
+            font-size: 13px;
+            color: #212529;
+        }
+
+
+        .option-info small {
+            color: #667085;
+            font-size: 11px;
+        }
+
+
+        .selected-user {
+            background-color: #eef4ff;
+        }
+
+
+        /* ==================================================
+           CONTENIDO PRINCIPAL
+        ================================================== */
+
+        .content {
+            padding: 30px;
+        }
+
+
+        /* ==================================================
+           TARJETAS
+        ================================================== */
+
+        .card {
+            border-radius: 10px;
+        }
+
+
+        .card-header {
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+
+        /* ==================================================
+           TABLAS
+        ================================================== */
+
+        .table thead th {
+            color: #667085;
+            font-size: 13px;
+            font-weight: 600;
+            border-bottom-width: 1px;
+        }
+
+
+        .table tbody td {
+            font-size: 14px;
+        }
+
+
+        /* ==================================================
+           AVISO DE CAMBIO DE ROL
+        ================================================== */
+
+        .role-toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 9999;
+            min-width: 320px;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+        ================================================== */
+
+        @media (max-width: 900px) {
+
+            .sidebar {
+                width: 220px;
+            }
+
+            .main-wrapper {
+                margin-left: 220px;
+            }
+
+            .topbar {
+                padding: 0 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .user-data {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     SIDEBAR
+================================================== -->
+
+<div class="sidebar">
+
+
+    <div class="sidebar-header">
+
+        <div class="d-flex align-items-center gap-2 mb-1">
+
+            <i class="bi bi-gear-wide-connected fs-4"></i>
+
+            <h4>MIP</h4>
+
+        </div>
+
+        <small>
+            Gestión de Calidad
+        </small>
+
+    </div>
+
+
+    <!-- PRINCIPAL -->
+
+    <div class="sidebar-section">
+        Principal
+    </div>
+
+
+    <a href="{% url 'inicio' %}"
+       class="menu-item"
+       data-module="dashboard">
+
+        <i class="bi bi-speedometer2"></i>
+
+        Dashboard
+
+    </a>
+
+
+    <!-- GESTIÓN DE CALIDAD -->
+
+    <div class="sidebar-section"
+         id="qualitySection">
+        Gestión de Calidad
+    </div>
+
+
+    <a href="{% url 'no_conformidades' %}"
+       class="menu-item"
+       data-module="no_conformidades">
+
+        <i class="bi bi-exclamation-diamond"></i>
+
+        No Conformidades
+
+    </a>
+
+
+    <a href="{% url 'analisis_inteligente' %}"
+       class="menu-item"
+       data-module="ia">
+
+        <i class="bi bi-cpu"></i>
+
+        Análisis Inteligente
+
+    </a>
+
+
+    <a href="{% url 'auditorias' %}"
+       class="menu-item"
+       data-module="auditorias">
+
+        <i class="bi bi-clipboard-check"></i>
+
+        Auditorías
+
+    </a>
+
+
+    <a href="{% url 'inspecciones' %}"
+       class="menu-item"
+       data-module="inspecciones">
+
+        <i class="bi bi-search"></i>
+
+        Inspecciones
+
+    </a>
+
+
+    <a href="{% url 'equipos' %}"
+       class="menu-item"
+       data-module="equipos">
+
+        <i class="bi bi-tools"></i>
+
+        Equipos y Calibración
+
+    </a>
+
+
+    <a href="{% url 'capacitaciones' %}"
+       class="menu-item"
+       data-module="capacitaciones">
+
+        <i class="bi bi-mortarboard"></i>
+
+        Capacitaciones
+
+    </a>
+
+
+    <!-- ADMINISTRACIÓN -->
+
+    <div class="sidebar-section"
+         id="adminSection">
+        Administración
+    </div>
+
+
+    <a href="{% url 'usuarios' %}"
+       class="menu-item"
+       data-module="usuarios">
+
+        <i class="bi bi-people"></i>
+
+        Usuarios y Roles
+
+    </a>
+
+
+</div>
+
+
+<!-- ==================================================
+     CONTENIDO
+================================================== -->
+
+<div class="main-wrapper">
+
+
+    <!-- ==================================================
+         TOPBAR
+    ================================================== -->
+
+    <div class="topbar">
+
+
+        <div class="topbar-title">
+
+            Sistema Inteligente de Gestión de No Conformidades
+
+        </div>
+
+
+        <!-- ==================================================
+             SELECTOR DE USUARIO
+        ================================================== -->
+
+        <div class="dropdown user-selector">
+
+
+            <button class="user-button"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false">
+
+
+                <div class="user-avatar"
+                     id="currentUserAvatar">
+
+                    CR
+
+                </div>
+
+
+                <div class="user-data">
+
+                    <strong id="currentUserName">
+                        Carlos Rodríguez
+                    </strong>
+
+                    <small id="currentUserRole">
+                        Administrador
+                    </small>
+
+                </div>
+
+
+                <i class="bi bi-chevron-down text-secondary"></i>
+
+
+            </button>
+
+
+            <div class="dropdown-menu dropdown-menu-end dropdown-user">
+
+
+                <div class="dropdown-user-title">
+
+                    Cambiar usuario
+
+                </div>
+
+
+                <!-- ADMINISTRADOR -->
+
+                <button type="button"
+                        class="user-option selected-user"
+                        data-user="administrador"
+                        onclick="changeUser('administrador')">
+
+                    <div class="option-avatar">
+                        CR
+                    </div>
+
+                    <div class="option-info">
+
+                        <strong>
+                            Carlos Rodríguez
+                        </strong>
+
+                        <small>
+                            Administrador
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <!-- ENCARGADO DE CALIDAD -->
+
+                <button type="button"
+                        class="user-option"
+                        data-user="calidad"
+                        onclick="changeUser('calidad')">
+
+                    <div class="option-avatar">
+                        MG
+                    </div>
+
+                    <div class="option-info">
+
+                        <strong>
+                            María González
+                        </strong>
+
+                        <small>
+                            Encargada de Calidad
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <!-- AUDITOR -->
+
+                <button type="button"
+                        class="user-option"
+                        data-user="auditor"
+                        onclick="changeUser('auditor')">
+
+                    <div class="option-avatar">
+                        LS
+                    </div>
+
+                    <div class="option-info">
+
+                        <strong>
+                            Laura Sánchez
+                        </strong>
+
+                        <small>
+                            Auditora
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <!-- INSPECTOR -->
+
+                <button type="button"
+                        class="user-option"
+                        data-user="inspector"
+                        onclick="changeUser('inspector')">
+
+                    <div class="option-avatar">
+                        JR
+                    </div>
+
+                    <div class="option-info">
+
+                        <strong>
+                            José Ramírez
+                        </strong>
+
+                        <small>
+                            Inspector de Calidad
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <!-- ENCARGADO CAPACITACIÓN -->
+
+                <button type="button"
+                        class="user-option"
+                        data-user="capacitacion"
+                        onclick="changeUser('capacitacion')">
+
+                    <div class="option-avatar">
+                        AV
+                    </div>
+
+                    <div class="option-info">
+
+                        <strong>
+                            Andrea Vargas
+                        </strong>
+
+                        <small>
+                            Encargada de Capacitación
+                        </small>
+
+                    </div>
+
+                </button>
+
+
+                <hr class="dropdown-divider">
+
+
+                <div class="px-3 pb-2">
+
+                    <small class="text-muted">
+
+                        Los módulos visibles cambian según
+                        los permisos del rol seleccionado.
+
+                    </small>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         CONTENIDO DE CADA VISTA
+    ================================================== -->
+
+    <main class="content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+</div>
+
+
+<!-- ==================================================
+     AVISO CAMBIO DE USUARIO
+================================================== -->
+
+<div class="toast align-items-center text-bg-dark border-0 role-toast"
+     id="roleToast"
+     role="alert"
+     aria-live="assertive"
+     aria-atomic="true">
+
+    <div class="d-flex">
+
+        <div class="toast-body"
+             id="roleToastMessage">
+
+            Usuario cambiado correctamente.
+
+        </div>
+
+        <button type="button"
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast"
+                aria-label="Cerrar">
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     BOOTSTRAP JS
+================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- ==================================================
+     SIMULACIÓN DE USUARIOS Y PERMISOS
+================================================== -->
+
+<script>
+
+    /*
+    =========================================================
+    CONFIGURACIÓN VISUAL DE USUARIOS
+    =========================================================
+
+    IMPORTANTE:
+
+    Esta configuración corresponde únicamente a la capa
+    de presentación.
+
+    No implementa autenticación ni autorización real
+    en Django.
+
+    Permite demostrar visualmente los roles y permisos
+    definidos para el sistema.
+    */
+
+
+    const users = {
+
+
+        /* ==================================================
+           ADMINISTRADOR
+           Acceso completo al sistema
+        ================================================== */
+
+        administrador: {
+
+            name: "Carlos Rodríguez",
+
+            role: "Administrador",
+
+            avatar: "CR",
+
+            modules: [
+
+                "dashboard",
+                "no_conformidades",
+                "ia",
+                "auditorias",
+                "inspecciones",
+                "equipos",
+                "capacitaciones",
+                "usuarios"
+
+            ]
+
+        },
+
+
+        /* ==================================================
+           ENCARGADO DE CALIDAD
+        ================================================== */
+
+        calidad: {
+
+            name: "María González",
+
+            role: "Encargada de Calidad",
+
+            avatar: "MG",
+
+            modules: [
+
+                "dashboard",
+                "no_conformidades",
+                "ia",
+                "auditorias",
+                "inspecciones",
+                "equipos"
+
+            ]
+
+        },
+
+
+        /* ==================================================
+           AUDITOR
+        ================================================== */
+
+        auditor: {
+
+            name: "Laura Sánchez",
+
+            role: "Auditora",
+
+            avatar: "LS",
+
+            modules: [
+
+                "dashboard",
+                "no_conformidades",
+                "auditorias"
+
+            ]
+
+        },
+
+
+        /* ==================================================
+           INSPECTOR DE CALIDAD
+        ================================================== */
+
+        inspector: {
+
+            name: "José Ramírez",
+
+            role: "Inspector de Calidad",
+
+            avatar: "JR",
+
+            modules: [
+
+                "dashboard",
+                "no_conformidades",
+                "inspecciones",
+                "equipos"
+
+            ]
+
+        },
+
+
+        /* ==================================================
+           ENCARGADO DE CAPACITACIÓN
+        ================================================== */
+
+        capacitacion: {
+
+            name: "Andrea Vargas",
+
+            role: "Encargada de Capacitación",
+
+            avatar: "AV",
+
+            modules: [
+
+                "dashboard",
+                "capacitaciones"
+
+            ]
+
+        }
+
+    };
+
+
+    /* ==================================================
+       CAMBIAR USUARIO
+    ================================================== */
+
+    function changeUser(userKey, showNotification = true) {
+
+
+        const user = users[userKey];
+
+
+        if (!user) {
+            return;
+        }
+
+
+        /* ----------------------------------------------
+           CAMBIAR INFORMACIÓN SUPERIOR
+        ---------------------------------------------- */
+
+        document.getElementById("currentUserName").textContent =
+            user.name;
+
+
+        document.getElementById("currentUserRole").textContent =
+            user.role;
+
+
+        document.getElementById("currentUserAvatar").textContent =
+            user.avatar;
+
+
+        /* ----------------------------------------------
+           MOSTRAR / OCULTAR MÓDULOS
+        ---------------------------------------------- */
+
+        const menuItems =
+            document.querySelectorAll(".menu-item");
+
+
+        menuItems.forEach(function(item) {
+
+
+            const module =
+                item.getAttribute("data-module");
+
+
+            if (user.modules.includes(module)) {
+
+                item.style.display = "flex";
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+
+        });
+
+
+        /* ----------------------------------------------
+           MOSTRAR / OCULTAR SECCIÓN ADMINISTRACIÓN
+        ---------------------------------------------- */
+
+        const adminSection =
+            document.getElementById("adminSection");
+
+
+        if (user.modules.includes("usuarios")) {
+
+            adminSection.style.display = "block";
+
+        } else {
+
+            adminSection.style.display = "none";
+
+        }
+
+
+        /* ----------------------------------------------
+           MARCAR USUARIO SELECCIONADO
+        ---------------------------------------------- */
+
+        const userOptions =
+            document.querySelectorAll(".user-option");
+
+
+        userOptions.forEach(function(option) {
+
+
+            option.classList.remove("selected-user");
+
+
+            if (
+                option.getAttribute("data-user") === userKey
+            ) {
+
+                option.classList.add("selected-user");
+
+            }
+
+
+        });
+
+
+        /* ----------------------------------------------
+           GUARDAR SELECCIÓN EN EL NAVEGADOR
+
+           Esto permite que si entramos a otra pantalla
+           se mantenga el usuario seleccionado.
+        ---------------------------------------------- */
+
+        localStorage.setItem(
+            "mipCurrentUser",
+            userKey
+        );
+
+
+        /* ----------------------------------------------
+           MENSAJE VISUAL
+        ---------------------------------------------- */
+
+        if (showNotification) {
+
+
+            const toastMessage =
+                document.getElementById("roleToastMessage");
+
+
+            toastMessage.textContent =
+                "Usuario cambiado a " +
+                user.name +
+                " — " +
+                user.role;
+
+
+            const toastElement =
+                document.getElementById("roleToast");
+
+
+            const toast =
+                bootstrap.Toast.getOrCreateInstance(
+                    toastElement,
+                    {
+                        delay: 2500
+                    }
+                );
+
+
+            toast.show();
+
+        }
+
+
+    }
+
+
+    /* ==================================================
+       CARGAR USUARIO GUARDADO
+    ================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+
+            const savedUser =
+                localStorage.getItem("mipCurrentUser");
+
+
+            if (
+                savedUser &&
+                users[savedUser]
+            ) {
+
+                changeUser(
+                    savedUser,
+                    false
+                );
+
+            } else {
+
+                changeUser(
+                    "administrador",
+                    false
+                );
+
+            }
+
+
+        }
+    );
+
+
+</script>
+
+
+{% block scripts %}
+{% endblock %}
+
+
+</body>
+
+</html>

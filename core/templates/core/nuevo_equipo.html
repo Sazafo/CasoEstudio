@@ -1,0 +1,192 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Registrar Equipo | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <a href="{% url 'equipos' %}" class="text-decoration-none">
+        <i class="bi bi-arrow-left"></i>
+        Volver a Equipos
+    </a>
+</div>
+
+
+<div class="mb-4">
+    <h2 class="mb-1">Registrar Equipo de Medición</h2>
+    <p class="text-muted">
+        Registre un nuevo instrumento para mantener su identificación y control.
+    </p>
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+        <h5 class="mb-1">Información del equipo</h5>
+        <small class="text-muted">
+            Complete los datos de identificación del instrumento.
+        </small>
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <label class="form-label">Código del equipo</label>
+                <input type="text"
+                       class="form-control"
+                       value="MIC-005">
+            </div>
+
+            <div class="col-md-8">
+                <label class="form-label">Nombre del equipo</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. Micrómetro Digital">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Tipo de equipo</label>
+                <select class="form-select">
+                    <option selected disabled>Seleccione</option>
+                    <option>Micrómetro</option>
+                    <option>Calibrador</option>
+                    <option>Comparador</option>
+                    <option>Medidor de altura</option>
+                    <option>Otro</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Marca</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. Mitutoyo">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Modelo</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. 293-340">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Número de serie</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Número de serie">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Rango de medición</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. 0 - 25 mm">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Resolución</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. 0.001 mm">
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Ubicación</label>
+                <select class="form-select">
+                    <option selected disabled>Seleccione</option>
+                    <option>Área de Calidad</option>
+                    <option>Producción</option>
+                    <option>Metrología</option>
+                    <option>Inspección</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Estado inicial</label>
+                <select class="form-select">
+                    <option selected>Disponible</option>
+                    <option>En calibración</option>
+                    <option>Fuera de servicio</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">Observaciones</label>
+                <textarea class="form-control"
+                          rows="3"
+                          placeholder="Información adicional del equipo."></textarea>
+            </div>
+
+        </div>
+
+
+        <hr class="my-4">
+
+
+        <div class="d-flex justify-content-end gap-2">
+
+            <a href="{% url 'equipos' %}"
+               class="btn btn-light">
+                Cancelar
+            </a>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#equipoRegistrado">
+
+                <i class="bi bi-check-circle me-1"></i>
+                Registrar equipo
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="equipoRegistrado"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Equipo registrado
+                </h4>
+
+                <p class="text-muted">
+                    El equipo de medición fue registrado correctamente.
+                </p>
+
+                <a href="{% url 'equipos' %}"
+                   class="btn btn-primary">
+                    Volver a Equipos
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

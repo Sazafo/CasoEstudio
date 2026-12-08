@@ -1,0 +1,892 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Entrenamiento de IA | MIP
+{% endblock %}
+
+{% block content %}
+
+<!-- VOLVER -->
+<div class="mb-4">
+    <a href="{% url 'analisis_inteligente' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Análisis Inteligente
+
+    </a>
+</div>
+
+
+<!-- ENCABEZADO -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">
+            Entrenamiento del Modelo
+        </h2>
+
+        <p class="text-muted mb-0">
+            Preparación, entrenamiento, validación y activación de modelos para el análisis de No Conformidades.
+        </p>
+    </div>
+
+    <span class="badge bg-success fs-6">
+        <i class="bi bi-check-circle me-1"></i>
+        Modelo v1.3 activo
+    </span>
+
+</div>
+
+
+<!-- RESUMEN -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Datos disponibles
+                </small>
+
+                <h3 class="mt-2 mb-1">
+                    248
+                </h3>
+
+                <small class="text-muted">
+                    Casos históricos
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Versión actual
+                </small>
+
+                <h3 class="mt-2 mb-1">
+                    v1.3
+                </h3>
+
+                <small class="text-success">
+                    Activa
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Último entrenamiento
+                </small>
+
+                <h5 class="mt-2 mb-1">
+                    05/12/2026
+                </h5>
+
+                <small class="text-muted">
+                    Modelo v1.3
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Estado
+                </small>
+
+                <h5 class="mt-2 mb-1 text-success">
+                    Disponible
+                </h5>
+
+                <small class="text-muted">
+                    Listo para nuevos procesos
+                </small>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- PROCESO -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Proceso de entrenamiento
+        </h5>
+
+        <small class="text-muted">
+            Complete las etapas necesarias para generar una nueva versión del modelo.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <!-- PASO 1 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1 text-center">
+                    <div class="fs-2 text-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+
+                    <h5 class="mb-1">
+                        1. Preparar datos
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Revisar y preparar la información histórica que será utilizada durante el entrenamiento.
+                    </p>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="badge bg-success">
+                        Preparado
+                    </span>
+
+                </div>
+
+                <div class="col-md-2 text-end">
+
+                    <button type="button"
+                            class="btn btn-outline-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalPreparar">
+
+                        Preparar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASO 2 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1 text-center">
+                    <div class="fs-2 text-success">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+
+                    <h5 class="mb-1">
+                        2. Crear versión del conjunto de entrenamiento
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Crear una versión de los datos utilizados para conservar la trazabilidad del entrenamiento.
+                    </p>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="badge bg-success">
+                        Versión 1.3
+                    </span>
+
+                </div>
+
+                <div class="col-md-2 text-end">
+
+                    <button type="button"
+                            class="btn btn-outline-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalVersion">
+
+                        Crear versión
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASO 3 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1 text-center">
+                    <div class="fs-2 text-primary">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+
+                    <h5 class="mb-1">
+                        3. Entrenar modelo
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Procesar las No Conformidades históricas para generar una nueva versión del modelo.
+                    </p>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="badge bg-primary">
+                        Disponible
+                    </span>
+
+                </div>
+
+                <div class="col-md-2 text-end">
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalEntrenar">
+
+                        <i class="bi bi-play-fill"></i>
+                        Entrenar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASO 4 -->
+        <div class="border rounded p-4 mb-3">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1 text-center">
+                    <div class="fs-2 text-warning">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+
+                    <h5 class="mb-1">
+                        4. Validar modelo
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Consultar los resultados obtenidos antes de habilitar el modelo para su utilización.
+                    </p>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="badge bg-success">
+                        Validado
+                    </span>
+
+                </div>
+
+                <div class="col-md-2 text-end">
+
+                    <button type="button"
+                            class="btn btn-outline-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalValidacion">
+
+                        Ver validación
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PASO 5 -->
+        <div class="border rounded p-4">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-1 text-center">
+                    <div class="fs-2 text-success">
+                        <i class="bi bi-toggle-on"></i>
+                    </div>
+                </div>
+
+                <div class="col-md-7">
+
+                    <h5 class="mb-1">
+                        5. Activar modelo
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Seleccionar una versión validada para que sea utilizada por las funciones de análisis.
+                    </p>
+
+                </div>
+
+                <div class="col-md-2 text-center">
+
+                    <span class="badge bg-success">
+                        v1.3 activa
+                    </span>
+
+                </div>
+
+                <div class="col-md-2 text-end">
+
+                    <button type="button"
+                            class="btn btn-outline-success"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalActivar">
+
+                        Activar
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- REENTRENAMIENTO -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h5 class="mb-1">
+                    Reentrenamiento
+                </h5>
+
+                <small class="text-muted">
+                    Actualice el modelo utilizando nuevos casos validados.
+                </small>
+
+            </div>
+
+            <i class="bi bi-arrow-repeat fs-2 text-primary"></i>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <p class="mb-1">
+                    <strong>12 nuevos casos validados disponibles</strong>
+                </p>
+
+                <p class="text-muted mb-0">
+                    Estos casos pueden incorporarse al conjunto de entrenamiento para generar una nueva versión.
+                </p>
+
+            </div>
+
+            <div class="col-md-4 text-end">
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalReentrenar">
+
+                    <i class="bi bi-arrow-repeat me-1"></i>
+                    Reentrenar modelo
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ÚLTIMOS ENTRENAMIENTOS -->
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Entrenamientos recientes
+        </h5>
+
+        <small class="text-muted">
+            Últimas versiones generadas.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Versión</th>
+                        <th>Fecha</th>
+                        <th>Casos utilizados</th>
+                        <th>Resultado</th>
+                        <th>Estado</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <strong>Modelo v1.3</strong>
+                        </td>
+
+                        <td>
+                            05/12/2026
+                        </td>
+
+                        <td>
+                            248 casos
+                        </td>
+
+                        <td>
+                            Validación satisfactoria
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Activo
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>Modelo v1.2</strong>
+                        </td>
+
+                        <td>
+                            15/11/2026
+                        </td>
+
+                        <td>
+                            221 casos
+                        </td>
+
+                        <td>
+                            Validación satisfactoria
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                Inactivo
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>Modelo v1.1</strong>
+                        </td>
+
+                        <td>
+                            25/10/2026
+                        </td>
+
+                        <td>
+                            198 casos
+                        </td>
+
+                        <td>
+                            Validación satisfactoria
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                Inactivo
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===============================
+     MODAL PREPARAR
+================================ -->
+
+<div class="modal fade"
+     id="modalPreparar"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Datos preparados
+                </h4>
+
+                <p class="text-muted">
+                    Se prepararon 248 casos históricos para el entrenamiento.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL VERSIÓN -->
+<div class="modal fade"
+     id="modalVersion"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-layers-fill text-primary"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Versión creada
+                </h4>
+
+                <p class="text-muted">
+                    Se creó correctamente una nueva versión del conjunto de entrenamiento.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL ENTRENAR -->
+<div class="modal fade"
+     id="modalEntrenar"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-cpu-fill text-primary"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Entrenamiento completado
+                </h4>
+
+                <p class="text-muted">
+                    El modelo fue entrenado utilizando la información histórica seleccionada.
+                </p>
+
+                <div class="progress mb-4">
+
+                    <div class="progress-bar"
+                         style="width: 100%;">
+
+                        100%
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Continuar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL VALIDACIÓN -->
+<div class="modal fade"
+     id="modalValidacion"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Resultado de validación
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="alert alert-success">
+
+                    <i class="bi bi-check-circle me-1"></i>
+
+                    El modelo cumple con los criterios establecidos para su utilización.
+
+                </div>
+
+
+                <table class="table">
+
+                    <tr>
+                        <td>
+                            Versión
+                        </td>
+
+                        <td class="text-end">
+                            <strong>v1.3</strong>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Casos utilizados
+                        </td>
+
+                        <td class="text-end">
+                            <strong>248</strong>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Estado de validación
+                        </td>
+
+                        <td class="text-end">
+
+                            <span class="badge bg-success">
+                                Validado
+                            </span>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL ACTIVAR -->
+<div class="modal fade"
+     id="modalActivar"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Modelo activado
+                </h4>
+
+                <p class="text-muted">
+                    La versión seleccionada se encuentra disponible para las funciones de análisis.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL REENTRENAR -->
+<div class="modal fade"
+     id="modalReentrenar"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-arrow-repeat text-primary"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Reentrenamiento iniciado
+                </h4>
+
+                <p class="text-muted">
+                    Los nuevos casos validados serán incorporados para generar una versión actualizada del modelo.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,1310 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Dashboard | MIP
+{% endblock %}
+
+{% block content %}
+
+<!-- ==================================================
+     ENCABEZADO
+================================================== -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">
+            Dashboard de Calidad
+        </h2>
+
+        <p class="text-muted mb-0">
+            Resumen general de No Conformidades e indicadores de calidad.
+        </p>
+    </div>
+
+    <div>
+        <span class="badge bg-success fs-6">
+            <i class="bi bi-check-circle me-1"></i>
+            Sistema actualizado
+        </span>
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     FILTROS
+     DSH-006
+================================================== -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <h5 class="mb-1">
+                    Filtros del Dashboard
+                </h5>
+
+                <small class="text-muted">
+                    Seleccione los criterios para consultar los indicadores.
+                </small>
+            </div>
+
+            <div class="fs-3 text-primary">
+                <i class="bi bi-funnel"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- PERÍODO -->
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Período
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        Últimos 30 días
+                    </option>
+
+                    <option>
+                        Últimos 3 meses
+                    </option>
+
+                    <option>
+                        Últimos 6 meses
+                    </option>
+
+                    <option>
+                        Año 2026
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PROCESO -->
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Proceso
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        Todos los procesos
+                    </option>
+
+                    <option>
+                        Producción
+                    </option>
+
+                    <option>
+                        Calidad
+                    </option>
+
+                    <option>
+                        Inspección
+                    </option>
+
+                    <option>
+                        Metrología
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- ESTADO -->
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Estado
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        Todos los estados
+                    </option>
+
+                    <option>
+                        Abierta
+                    </option>
+
+                    <option>
+                        En análisis
+                    </option>
+
+                    <option>
+                        Cerrada
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- BOTÓN -->
+            <div class="col-md-3">
+
+                <button type="button"
+                        class="btn btn-primary w-100"
+                        data-bs-toggle="modal"
+                        data-bs-target="#modalFiltros">
+
+                    <i class="bi bi-funnel me-1"></i>
+                    Aplicar filtros
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     INDICADORES GENERALES
+     DSH-001
+================================================== -->
+
+<div class="row g-4 mb-4">
+
+    <!-- TOTAL -->
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+
+                        <small class="text-muted">
+                            No Conformidades
+                        </small>
+
+                        <h2 class="mt-2 mb-1">
+                            24
+                        </h2>
+
+                        <small class="text-muted">
+                            Total registradas
+                        </small>
+
+                    </div>
+
+
+                    <div class="fs-2 text-primary">
+                        <i class="bi bi-exclamation-diamond"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ABIERTAS -->
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Casos abiertos
+                        </small>
+
+                        <h2 class="mt-2 mb-1">
+                            8
+                        </h2>
+
+                        <small class="text-danger">
+                            Requieren seguimiento
+                        </small>
+
+                    </div>
+
+
+                    <div class="fs-2 text-danger">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CERRADAS -->
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Casos cerrados
+                        </small>
+
+                        <h2 class="mt-2 mb-1">
+                            11
+                        </h2>
+
+                        <small class="text-success">
+                            Finalizados
+                        </small>
+
+                    </div>
+
+
+                    <div class="fs-2 text-success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TIEMPO PROMEDIO -->
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Tiempo promedio
+                        </small>
+
+                        <h2 class="mt-2 mb-1">
+                            4.8
+                        </h2>
+
+                        <small class="text-muted">
+                            Días de resolución
+                        </small>
+
+                    </div>
+
+
+                    <div class="fs-2 text-warning">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     ESTADO + PROCESOS
+================================================== -->
+
+<div class="row g-4 mb-4">
+
+
+    <!-- ==================================================
+         NO CONFORMIDADES POR ESTADO
+         DSH-002
+    ================================================== -->
+
+    <div class="col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    No Conformidades por Estado
+                </h5>
+
+                <small class="text-muted">
+                    Situación actual de los casos registrados.
+                </small>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+
+                <!-- ABIERTAS -->
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            <i class="bi bi-circle-fill text-danger me-2"></i>
+                            Abiertas
+                        </span>
+
+                        <strong>
+                            8
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar bg-danger"
+                             style="width: 33%;">
+
+                            33%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ANÁLISIS -->
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            <i class="bi bi-circle-fill text-warning me-2"></i>
+                            En análisis
+                        </span>
+
+                        <strong>
+                            5
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar bg-warning text-dark"
+                             style="width: 21%;">
+
+                            21%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CERRADAS -->
+                <div>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            <i class="bi bi-circle-fill text-success me-2"></i>
+                            Cerradas
+                        </span>
+
+                        <strong>
+                            11
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar bg-success"
+                             style="width: 46%;">
+
+                            46%
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <div class="text-center">
+
+                    <strong>
+                        24 casos registrados
+                    </strong>
+
+                    <p class="text-muted mb-0">
+                        Distribuidos según su estado actual.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         NO CONFORMIDADES POR PROCESO
+         DSH-003
+    ================================================== -->
+
+    <div class="col-md-6">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    No Conformidades por Proceso
+                </h5>
+
+                <small class="text-muted">
+                    Procesos con mayor cantidad de casos registrados.
+                </small>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+
+                <!-- PRODUCCIÓN -->
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Producción
+                        </span>
+
+                        <strong>
+                            10 casos
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar"
+                             style="width: 100%;">
+
+                            10
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CALIDAD -->
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Calidad
+                        </span>
+
+                        <strong>
+                            6 casos
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar"
+                             style="width: 60%;">
+
+                            6
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSPECCIÓN -->
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Inspección
+                        </span>
+
+                        <strong>
+                            5 casos
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar"
+                             style="width: 50%;">
+
+                            5
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- METROLOGÍA -->
+                <div>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <span>
+                            Metrología
+                        </span>
+
+                        <strong>
+                            3 casos
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress"
+                         style="height: 22px;">
+
+                        <div class="progress-bar"
+                             style="width: 30%;">
+
+                            3
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     TIEMPO DE RESOLUCIÓN
+     DSH-004
+================================================== -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h5 class="mb-1">
+                    Tiempo Promedio de Resolución
+                </h5>
+
+                <small class="text-muted">
+                    Tiempo promedio requerido para atender las No Conformidades.
+                </small>
+
+            </div>
+
+
+            <div class="fs-2 text-warning">
+                <i class="bi bi-stopwatch"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <div class="row">
+
+
+            <div class="col-md-3 text-center border-end">
+
+                <h2 class="text-primary">
+                    4.8
+                </h2>
+
+                <p class="text-muted mb-0">
+                    Promedio general
+                </p>
+
+                <small>
+                    días
+                </small>
+
+            </div>
+
+
+            <div class="col-md-3 text-center border-end">
+
+                <h3>
+                    5.6
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Producción
+                </p>
+
+                <small>
+                    días
+                </small>
+
+            </div>
+
+
+            <div class="col-md-3 text-center border-end">
+
+                <h3>
+                    4.2
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Calidad
+                </p>
+
+                <small>
+                    días
+                </small>
+
+            </div>
+
+
+            <div class="col-md-3 text-center">
+
+                <h3>
+                    3.9
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Inspección
+                </p>
+
+                <small>
+                    días
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     RECURRENCIA
+     DSH-005
+================================================== -->
+
+<div class="row g-4 mb-4">
+
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h5 class="mb-1">
+                            Patrones de Recurrencia
+                        </h5>
+
+                        <small class="text-muted">
+                            Principales comportamientos repetitivos identificados.
+                        </small>
+
+                    </div>
+
+                    <span class="badge bg-warning text-dark">
+                        7 patrones identificados
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Patrón</th>
+                                <th>Proceso</th>
+                                <th>Casos</th>
+                                <th>Nivel</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Variaciones dimensionales
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Producción
+                                </td>
+
+                                <td>
+                                    18
+                                </td>
+
+                                <td>
+
+                                    <span class="badge bg-danger">
+                                        Alta
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Irregularidades en acabado
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Producción
+                                </td>
+
+                                <td>
+                                    14
+                                </td>
+
+                                <td>
+
+                                    <span class="badge bg-warning text-dark">
+                                        Media
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <strong>
+                                        Diferencias en documentación
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    Calidad
+                                </td>
+
+                                <td>
+                                    11
+                                </td>
+
+                                <td>
+
+                                    <span class="badge bg-primary">
+                                        Moderada
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESUMEN IA -->
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    Análisis Inteligente
+                </h5>
+
+                <small class="text-muted">
+                    Resumen del último análisis.
+                </small>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="border rounded p-3 mb-3">
+
+                    <small class="text-muted">
+                        Casos históricos analizados
+                    </small>
+
+                    <h4 class="mb-0 mt-1">
+                        248
+                    </h4>
+
+                </div>
+
+
+                <div class="border rounded p-3 mb-3">
+
+                    <small class="text-muted">
+                        Grupos identificados
+                    </small>
+
+                    <h4 class="mb-0 mt-1">
+                        12
+                    </h4>
+
+                </div>
+
+
+                <div class="border rounded p-3 mb-4">
+
+                    <small class="text-muted">
+                        Patrones recurrentes
+                    </small>
+
+                    <h4 class="mb-0 mt-1">
+                        7
+                    </h4>
+
+                </div>
+
+
+                <a href="{% url 'recurrencia_ia' %}"
+                   class="btn btn-outline-primary w-100">
+
+                    Ver análisis completo
+
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     ACTIVIDAD RECIENTE
+================================================== -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h5 class="mb-1">
+                    No Conformidades Recientes
+                </h5>
+
+                <small class="text-muted">
+                    Últimos casos registrados en el sistema.
+                </small>
+
+            </div>
+
+
+            <a href="{% url 'no_conformidades' %}"
+               class="btn btn-outline-primary btn-sm">
+
+                Ver todas
+
+                <i class="bi bi-arrow-right ms-1"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Código</th>
+                        <th>No Conformidad</th>
+                        <th>Proceso</th>
+                        <th>Fecha</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <strong>NC-024</strong>
+                        </td>
+
+                        <td>
+                            Diferencia dimensional en pieza
+                        </td>
+
+                        <td>
+                            Producción
+                        </td>
+
+                        <td>
+                            07/12/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Alta
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Abierta
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>NC-023</strong>
+                        </td>
+
+                        <td>
+                            Registro de inspección incompleto
+                        </td>
+
+                        <td>
+                            Inspección
+                        </td>
+
+                        <td>
+                            06/12/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Media
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                En análisis
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>NC-022</strong>
+                        </td>
+
+                        <td>
+                            Acabado superficial fuera de especificación
+                        </td>
+
+                        <td>
+                            Producción
+                        </td>
+
+                        <td>
+                            05/12/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Media
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Cerrada
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>NC-021</strong>
+                        </td>
+
+                        <td>
+                            Diámetro de pieza fuera de tolerancia
+                        </td>
+
+                        <td>
+                            Producción
+                        </td>
+
+                        <td>
+                            04/12/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Media
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Abierta
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     ACCESOS RÁPIDOS
+================================================== -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Accesos Rápidos
+        </h5>
+
+        <small class="text-muted">
+            Funciones principales del sistema.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <div class="row g-3">
+
+
+            <div class="col-md-4">
+
+                <a href="{% url 'nueva_no_conformidad' %}"
+                   class="btn btn-outline-primary w-100 p-3">
+
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Nueva No Conformidad
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <a href="{% url 'no_conformidades' %}"
+                   class="btn btn-outline-primary w-100 p-3">
+
+                    <i class="bi bi-list-check me-2"></i>
+                    Gestionar No Conformidades
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <a href="{% url 'analisis_inteligente' %}"
+                   class="btn btn-outline-primary w-100 p-3">
+
+                    <i class="bi bi-cpu me-2"></i>
+                    Análisis Inteligente
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ==================================================
+     MODAL DE FILTROS
+================================================== -->
+
+<div class="modal fade"
+     id="modalFiltros"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size: 55px;"></i>
+
+                <h4 class="mt-3">
+                    Filtros aplicados
+                </h4>
+
+                <p class="text-muted">
+                    El Dashboard muestra los indicadores correspondientes
+                    a los criterios seleccionados.
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Aceptar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

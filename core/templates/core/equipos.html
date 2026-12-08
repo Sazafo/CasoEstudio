@@ -1,0 +1,374 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Equipos de Medición y Calibración | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-1">Equipos de Medición y Calibración</h2>
+        <p class="text-muted mb-0">
+            Control de instrumentos, estados y vigencia de calibraciones.
+        </p>
+    </div>
+
+    <a href="{% url 'nuevo_equipo' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>
+        Registrar equipo
+    </a>
+</div>
+
+
+<!-- INDICADORES -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted">Total equipos</small>
+                <h2 class="mt-2 mb-0">18</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted">Disponibles</small>
+                <h2 class="mt-2 mb-0 text-success">14</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted">Próximos a vencer</small>
+                <h2 class="mt-2 mb-0 text-warning">2</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <small class="text-muted">Calibración vencida</small>
+                <h2 class="mt-2 mb-0 text-danger">2</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ALERTAS DE CALIBRACIÓN -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+
+        <div class="card border-warning shadow-sm h-100">
+
+            <div class="card-header bg-warning-subtle border-0 pt-3 px-4">
+                <h5 class="mb-1">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Calibraciones próximas a vencer
+                </h5>
+                <small class="text-muted">
+                    Equipos que requieren atención próximamente.
+                </small>
+            </div>
+
+            <div class="card-body px-4">
+
+                <div class="d-flex justify-content-between border-bottom py-3">
+                    <div>
+                        <strong>MIC-003</strong>
+                        <div class="text-muted small">Micrómetro Exterior</div>
+                    </div>
+
+                    <div class="text-end">
+                        <span class="badge bg-warning text-dark">
+                            8 días
+                        </span>
+                        <div class="small text-muted mt-1">
+                            15/12/2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between py-3">
+                    <div>
+                        <strong>CAL-005</strong>
+                        <div class="text-muted small">Calibrador Digital</div>
+                    </div>
+
+                    <div class="text-end">
+                        <span class="badge bg-warning text-dark">
+                            15 días
+                        </span>
+                        <div class="small text-muted mt-1">
+                            22/12/2026
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-6">
+
+        <div class="card border-danger shadow-sm h-100">
+
+            <div class="card-header bg-danger-subtle border-0 pt-3 px-4">
+                <h5 class="mb-1 text-danger">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Calibraciones vencidas
+                </h5>
+                <small class="text-muted">
+                    Estos equipos no deben utilizarse en inspecciones.
+                </small>
+            </div>
+
+            <div class="card-body px-4">
+
+                <div class="d-flex justify-content-between border-bottom py-3">
+                    <div>
+                        <strong>CAL-001</strong>
+                        <div class="text-muted small">Calibrador Vernier</div>
+                    </div>
+
+                    <div class="text-end">
+                        <span class="badge bg-danger">
+                            Vencida
+                        </span>
+                        <div class="small text-muted mt-1">
+                            30/11/2026
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between py-3">
+                    <div>
+                        <strong>MIC-001</strong>
+                        <div class="text-muted small">Micrómetro Analógico</div>
+                    </div>
+
+                    <div class="text-end">
+                        <span class="badge bg-danger">
+                            Vencida
+                        </span>
+                        <div class="small text-muted mt-1">
+                            02/12/2026
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FILTROS -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label class="form-label">Buscar equipo</label>
+                <input type="text"
+                       class="form-control"
+                       placeholder="Código o nombre">
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Estado</label>
+                <select class="form-select">
+                    <option>Todos</option>
+                    <option>Disponible</option>
+                    <option>En calibración</option>
+                    <option>Fuera de servicio</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Estado de calibración</label>
+                <select class="form-select">
+                    <option>Todos</option>
+                    <option>Vigente</option>
+                    <option>Próxima a vencer</option>
+                    <option>Vencida</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LISTADO -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+        <h5 class="mb-1">Equipos registrados</h5>
+        <small class="text-muted">
+            Instrumentos utilizados para las actividades de medición e inspección.
+        </small>
+    </div>
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Equipo</th>
+                        <th>Marca / Modelo</th>
+                        <th>Estado</th>
+                        <th>Última calibración</th>
+                        <th>Próxima calibración</th>
+                        <th>Vigencia</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><strong>MIC-004</strong></td>
+                        <td>Micrómetro Digital</td>
+                        <td>Mitutoyo / 293-340</td>
+                        <td>
+                            <span class="badge bg-success">Disponible</span>
+                        </td>
+                        <td>20/10/2026</td>
+                        <td>20/04/2027</td>
+                        <td>
+                            <span class="badge bg-success">Vigente</span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'detalle_equipo' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'registrar_calibracion' %}"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-clipboard-check"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td><strong>MIC-003</strong></td>
+                        <td>Micrómetro Exterior</td>
+                        <td>Starrett / 436</td>
+                        <td>
+                            <span class="badge bg-success">Disponible</span>
+                        </td>
+                        <td>15/06/2026</td>
+                        <td>15/12/2026</td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Próxima a vencer
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'detalle_equipo' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'registrar_calibracion' %}"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-clipboard-check"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td><strong>CAL-001</strong></td>
+                        <td>Calibrador Vernier</td>
+                        <td>Mitutoyo / 530-312</td>
+                        <td>
+                            <span class="badge bg-secondary">
+                                Fuera de servicio
+                            </span>
+                        </td>
+                        <td>30/05/2026</td>
+                        <td>30/11/2026</td>
+                        <td>
+                            <span class="badge bg-danger">Vencida</span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'detalle_equipo' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'registrar_calibracion' %}"
+                               class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-clipboard-check"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td><strong>CAL-002</strong></td>
+                        <td>Calibrador Digital</td>
+                        <td>Mitutoyo / 500-196</td>
+                        <td>
+                            <span class="badge bg-success">Disponible</span>
+                        </td>
+                        <td>01/09/2026</td>
+                        <td>01/03/2027</td>
+                        <td>
+                            <span class="badge bg-success">Vigente</span>
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'detalle_equipo' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'historial_equipo' %}"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-clock-history"></i>
+                            </a>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

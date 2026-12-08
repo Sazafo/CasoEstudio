@@ -1,0 +1,408 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Gestión de Competencias | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'capacitaciones' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Capacitaciones
+
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Gestión de Competencias
+        </h2>
+
+        <p class="text-muted mb-0">
+            Registro y seguimiento de las competencias del personal.
+        </p>
+
+    </div>
+
+
+    <button class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#registrarCompetencia">
+
+        <i class="bi bi-plus-circle me-1"></i>
+        Registrar competencia
+
+    </button>
+
+</div>
+
+
+<!-- RESUMEN -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Competencias registradas
+                </small>
+
+                <h2 class="mt-2 mb-0">
+                    12
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Colaboradores evaluados
+                </small>
+
+                <h2 class="mt-2 mb-0">
+                    8
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Áreas
+                </small>
+
+                <h2 class="mt-2 mb-0">
+                    4
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLA -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Competencias del Personal
+        </h5>
+
+        <small class="text-muted">
+            Competencias técnicas registradas para los colaboradores.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Colaborador</th>
+                        <th>Área</th>
+                        <th>Competencia</th>
+                        <th>Nivel</th>
+                        <th>Fecha evaluación</th>
+                        <th class="text-center">Perfil</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <strong>José Ramírez</strong>
+                        </td>
+
+                        <td>Inspección</td>
+
+                        <td>
+                            Medición dimensional
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Avanzado
+                            </span>
+                        </td>
+
+                        <td>
+                            01/12/2026
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'perfil_competencias' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-person-badge"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>Andrea Vargas</strong>
+                        </td>
+
+                        <td>Producción</td>
+
+                        <td>
+                            Interpretación de planos
+                        </td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                Intermedio
+                            </span>
+                        </td>
+
+                        <td>
+                            07/12/2026
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'perfil_competencias' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-person-badge"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>María González</strong>
+                        </td>
+
+                        <td>Calidad</td>
+
+                        <td>
+                            Gestión de no conformidades
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Avanzado
+                            </span>
+                        </td>
+
+                        <td>
+                            25/11/2026
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'perfil_competencias' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-person-badge"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL REGISTRAR COMPETENCIA -->
+
+<div class="modal fade"
+     id="registrarCompetencia"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Registrar Competencia
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Colaborador
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected disabled>
+                                Seleccione
+                            </option>
+
+                            <option>José Ramírez</option>
+                            <option>Andrea Vargas</option>
+                            <option>María González</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Competencia
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Ej. Interpretación de planos">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Nivel
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>Básico</option>
+                            <option selected>Intermedio</option>
+                            <option>Avanzado</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Fecha de evaluación
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               value="2026-12-07">
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+                            Observaciones
+                        </label>
+
+                        <textarea class="form-control"
+                                  rows="3"></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-check-circle me-1"></i>
+                    Registrar competencia
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,294 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Detalle del Equipo | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'equipos' %}" class="text-decoration-none">
+        <i class="bi bi-arrow-left"></i>
+        Volver a Equipos
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <div class="d-flex align-items-center gap-2">
+
+            <h2 class="mb-0">
+                MIC-004
+            </h2>
+
+            <span class="badge bg-success">
+                Disponible
+            </span>
+
+        </div>
+
+        <p class="text-muted mt-2 mb-0">
+            Micrómetro Digital
+        </p>
+
+    </div>
+
+
+    <a href="{% url 'historial_equipo' %}"
+       class="btn btn-outline-primary">
+
+        <i class="bi bi-clock-history me-1"></i>
+        Ver historial
+
+    </a>
+
+</div>
+
+
+<div class="row g-4">
+
+    <!-- INFORMACIÓN -->
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h5 class="mb-0">Información del Equipo</h5>
+            </div>
+
+            <div class="card-body px-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Código</small>
+                        <p class="fw-bold">MIC-004</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Equipo</small>
+                        <p class="fw-bold">Micrómetro Digital</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Marca</small>
+                        <p class="fw-bold">Mitutoyo</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Modelo</small>
+                        <p class="fw-bold">293-340</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Número de serie</small>
+                        <p class="fw-bold">SN-MT-00451</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Ubicación</small>
+                        <p class="fw-bold">Área de Calidad</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Rango</small>
+                        <p class="fw-bold">0 - 25 mm</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Resolución</small>
+                        <p class="fw-bold">0.001 mm</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACTUALIZAR ESTADO EMC-002 -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    Actualizar Estado del Equipo
+                </h5>
+
+                <small class="text-muted">
+                    Modifique la disponibilidad operativa del instrumento.
+                </small>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-8">
+
+                        <label class="form-label">
+                            Estado
+                        </label>
+
+                        <select class="form-select">
+                            <option selected>Disponible</option>
+                            <option>En calibración</option>
+                            <option>Fuera de servicio</option>
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <button class="btn btn-primary w-100"
+                                data-bs-toggle="modal"
+                                data-bs-target="#estadoActualizado">
+
+                            <i class="bi bi-arrow-repeat me-1"></i>
+                            Actualizar estado
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CALIBRACIÓN -->
+
+    <div class="col-md-4">
+
+        <!-- EMC-006 -->
+
+        <div class="card border-success shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <div class="text-center mb-3">
+
+                    <i class="bi bi-patch-check-fill text-success"
+                       style="font-size:50px;"></i>
+
+                </div>
+
+                <h5 class="text-center text-success">
+                    Calibración vigente
+                </h5>
+
+                <p class="text-muted text-center">
+                    El equipo cumple con la vigencia requerida.
+                </p>
+
+                <hr>
+
+                <small class="text-muted">
+                    Última calibración
+                </small>
+
+                <p class="fw-bold">
+                    20/10/2026
+                </p>
+
+                <small class="text-muted">
+                    Próxima calibración
+                </small>
+
+                <p class="fw-bold">
+                    20/04/2027
+                </p>
+
+                <div class="alert alert-success mb-0">
+
+                    <i class="bi bi-check-circle me-1"></i>
+
+                    <strong>
+                        Apto para inspecciones
+                    </strong>
+
+                    <br>
+
+                    <small>
+                        Este equipo puede utilizarse en actividades de inspección.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <a href="{% url 'registrar_calibracion' %}"
+           class="btn btn-outline-primary w-100 mb-2">
+
+            <i class="bi bi-clipboard-check me-1"></i>
+            Registrar calibración
+
+        </a>
+
+
+        <a href="{% url 'historial_equipo' %}"
+           class="btn btn-outline-secondary w-100">
+
+            <i class="bi bi-clock-history me-1"></i>
+            Historial del equipo
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="estadoActualizado"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Estado actualizado
+                </h4>
+
+                <p class="text-muted">
+                    El estado operativo del equipo fue actualizado correctamente.
+                </p>
+
+                <button class="btn btn-primary"
+                        data-bs-dismiss="modal">
+                    Continuar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

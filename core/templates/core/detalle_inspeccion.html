@@ -1,0 +1,339 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Detalle de Inspección | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'inspecciones' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Inspecciones
+
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <div class="d-flex align-items-center gap-2">
+
+            <h2 class="mb-0">
+                INS-036
+            </h2>
+
+            <span class="badge bg-danger">
+                No conforme
+            </span>
+
+        </div>
+
+        <p class="text-muted mt-2 mb-0">
+            Inspección dimensional · Pieza PZ-1045
+        </p>
+
+    </div>
+
+
+    <a href="{% url 'resultado_inspeccion' %}"
+       class="btn btn-outline-primary">
+
+        <i class="bi bi-rulers me-1"></i>
+        Ver evaluación
+
+    </a>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+                <h5>Información General</h5>
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Pieza</small>
+                        <p class="fw-bold">PZ-1045</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Fecha</small>
+                        <p class="fw-bold">07/12/2026</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Inspector</small>
+                        <p class="fw-bold">José Ramírez</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Equipo</small>
+                        <p class="fw-bold">MIC-004</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Característica</small>
+                        <p class="fw-bold">Diámetro exterior</p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Valor medido</small>
+                        <p class="fw-bold text-danger">25.12 mm</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EVIDENCIAS INS-007 -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <h5 class="mb-1">
+                            Evidencias
+                        </h5>
+
+                        <small class="text-muted">
+                            Archivos que respaldan los resultados de la inspección.
+                        </small>
+
+                    </div>
+
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#adjuntarEvidencia">
+
+                        <i class="bi bi-paperclip me-1"></i>
+                        Adjuntar evidencia
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Archivo</th>
+                                <th>Tipo</th>
+                                <th>Fecha</th>
+                                <th>Responsable</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    <i class="bi bi-file-earmark-image me-2"></i>
+                                    medicion_pieza.jpg
+                                </td>
+
+                                <td>Imagen</td>
+                                <td>07/12/2026</td>
+                                <td>José Ramírez</td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <i class="bi bi-file-earmark-pdf me-2"></i>
+                                    reporte_medicion.pdf
+                                </td>
+
+                                <td>Documento</td>
+                                <td>07/12/2026</td>
+                                <td>José Ramírez</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-danger shadow-sm mb-4">
+
+            <div class="card-body p-4">
+
+                <small class="text-muted">
+                    Resultado
+                </small>
+
+                <h3 class="text-danger mt-2">
+                    NO CONFORME
+                </h3>
+
+                <hr>
+
+                <small class="text-muted">
+                    Criterio permitido
+                </small>
+
+                <p class="fw-bold">
+                    24.95 – 25.05 mm
+                </p>
+
+
+                <small class="text-muted">
+                    Valor obtenido
+                </small>
+
+                <p class="fw-bold text-danger">
+                    25.12 mm
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <small class="text-muted">
+                    No Conformidad asociada
+                </small>
+
+                <h5 class="mt-2">
+                    NC-024
+                </h5>
+
+                <p class="text-muted">
+                    Generada desde esta inspección.
+                </p>
+
+                <a href="{% url 'no_conformidades' %}"
+                   class="btn btn-outline-danger w-100">
+
+                    Ver No Conformidades
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL EVIDENCIA -->
+
+<div class="modal fade"
+     id="adjuntarEvidencia"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Adjuntar Evidencia
+                </h5>
+
+                <button class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <label class="form-label">
+                    Archivo
+                </label>
+
+                <input type="file"
+                       class="form-control mb-3">
+
+
+                <label class="form-label">
+                    Descripción
+                </label>
+
+                <textarea class="form-control"
+                          rows="3"
+                          placeholder="Descripción de la evidencia adjunta."></textarea>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-paperclip me-1"></i>
+                    Adjuntar evidencia
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

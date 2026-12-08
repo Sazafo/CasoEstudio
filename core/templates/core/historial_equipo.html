@@ -1,0 +1,366 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Historial del Equipo | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'equipos' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Equipos
+
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Historial del Equipo
+        </h2>
+
+        <p class="text-muted mb-0">
+            MIC-004 · Micrómetro Digital
+        </p>
+
+    </div>
+
+
+    <a href="{% url 'detalle_equipo' %}"
+       class="btn btn-outline-primary">
+
+        <i class="bi bi-eye me-1"></i>
+        Ver equipo
+
+    </a>
+
+</div>
+
+
+<!-- RESUMEN -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Calibraciones
+                </small>
+
+                <h2 class="mt-2 mb-0">
+                    4
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Última calibración
+                </small>
+
+                <h5 class="mt-2 mb-0">
+                    20/10/2026
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Próxima calibración
+                </small>
+
+                <h5 class="mt-2 mb-0">
+                    20/04/2027
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Estado actual
+                </small>
+
+                <div class="mt-2">
+
+                    <span class="badge bg-success fs-6">
+                        Disponible
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HISTORIAL DE CALIBRACIONES -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Historial de Calibraciones
+        </h5>
+
+        <small class="text-muted">
+            Registro de calibraciones realizadas al instrumento.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Resultado</th>
+                        <th>Responsable</th>
+                        <th>Certificado</th>
+                        <th>Próxima calibración</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>20/10/2026</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Aprobado
+                            </span>
+                        </td>
+
+                        <td>Carlos Rodríguez</td>
+
+                        <td>
+                            CERT-2026-104
+                        </td>
+
+                        <td>
+                            20/04/2027
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>20/04/2026</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Aprobado
+                            </span>
+                        </td>
+
+                        <td>Carlos Rodríguez</td>
+
+                        <td>
+                            CERT-2026-041
+                        </td>
+
+                        <td>
+                            20/10/2026
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>18/10/2025</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Aprobado
+                            </span>
+                        </td>
+
+                        <td>Laboratorio Externo</td>
+
+                        <td>
+                            CERT-2025-188
+                        </td>
+
+                        <td>
+                            20/04/2026
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>15/04/2025</td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Requiere ajuste
+                            </span>
+                        </td>
+
+                        <td>Laboratorio Externo</td>
+
+                        <td>
+                            CERT-2025-067
+                        </td>
+
+                        <td>
+                            18/10/2025
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CAMBIOS DE ESTADO -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Historial de Estados
+        </h5>
+
+        <small class="text-muted">
+            Cambios registrados en la disponibilidad del equipo.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+                    <th>Fecha</th>
+                    <th>Estado anterior</th>
+                    <th>Nuevo estado</th>
+                    <th>Responsable</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>20/10/2026</td>
+
+                    <td>
+                        En calibración
+                    </td>
+
+                    <td>
+                        <span class="badge bg-success">
+                            Disponible
+                        </span>
+                    </td>
+
+                    <td>
+                        Carlos Rodríguez
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>19/10/2026</td>
+
+                    <td>
+                        Disponible
+                    </td>
+
+                    <td>
+                        <span class="badge bg-primary">
+                            En calibración
+                        </span>
+                    </td>
+
+                    <td>
+                        Carlos Rodríguez
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

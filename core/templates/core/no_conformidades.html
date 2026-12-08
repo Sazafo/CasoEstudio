@@ -1,0 +1,627 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+No Conformidades | MIP
+{% endblock %}
+
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">
+            Gestión de No Conformidades
+        </h2>
+
+        <p class="text-muted mb-0">
+            Registro, consulta y seguimiento de las No Conformidades detectadas.
+        </p>
+    </div>
+
+    <a href="{% url 'nueva_no_conformidad' %}"
+       class="btn btn-primary">
+
+        <i class="bi bi-plus-lg me-1"></i>
+        Nueva No Conformidad
+
+    </a>
+
+</div>
+
+
+<!-- TARJETAS DE RESUMEN -->
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Total de casos
+                        </small>
+
+                        <h3 class="mt-2 mb-0">
+                            24
+                        </h3>
+                    </div>
+
+                    <div class="fs-2 text-primary">
+                        <i class="bi bi-folder2-open"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Abiertas
+                        </small>
+
+                        <h3 class="mt-2 mb-0">
+                            8
+                        </h3>
+                    </div>
+
+                    <div class="fs-2 text-danger">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            En análisis
+                        </small>
+
+                        <h3 class="mt-2 mb-0">
+                            5
+                        </h3>
+                    </div>
+
+                    <div class="fs-2 text-warning">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <small class="text-muted">
+                            Cerradas
+                        </small>
+
+                        <h3 class="mt-2 mb-0">
+                            11
+                        </h3>
+                    </div>
+
+                    <div class="fs-2 text-success">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLA PRINCIPAL -->
+<div class="card border-0 shadow-sm">
+
+    <!-- TÍTULO -->
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            No Conformidades registradas
+        </h5>
+
+        <small class="text-muted">
+            Consulte y administre los casos registrados en el sistema.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+
+        <!-- BUSCADOR Y FILTROS -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-5">
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Buscar por código o descripción...">
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <select class="form-select">
+
+                    <option selected>
+                        Todos los estados
+                    </option>
+
+                    <option>
+                        Abierta
+                    </option>
+
+                    <option>
+                        En análisis
+                    </option>
+
+                    <option>
+                        Cerrada
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <select class="form-select">
+
+                    <option selected>
+                        Todos los procesos
+                    </option>
+
+                    <option>
+                        Producción
+                    </option>
+
+                    <option>
+                        Inspección
+                    </option>
+
+                    <option>
+                        Calidad
+                    </option>
+
+                    <option>
+                        Metrología
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-1">
+
+                <button class="btn btn-outline-secondary w-100"
+                        title="Actualizar">
+
+                    <i class="bi bi-arrow-clockwise"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLA -->
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Código</th>
+                        <th>No Conformidad</th>
+                        <th>Proceso</th>
+                        <th>Responsable</th>
+                        <th>Fecha</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <!-- NC 001 -->
+                    <tr>
+
+                        <td>
+                            <strong>NC-001</strong>
+                        </td>
+
+                        <td>
+                            <strong>
+                                Dimensión fuera de tolerancia
+                            </strong>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Pieza mecanizada fuera del rango establecido.
+                            </small>
+                        </td>
+
+                        <td>
+                            Producción
+                        </td>
+
+                        <td>
+                            Carlos Rodríguez
+                        </td>
+
+                        <td>
+                            02/12/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Media
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Abierta
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-primary me-1"
+                               title="Ver detalle">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'editar_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-secondary"
+                               title="Editar">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- NC 002 -->
+                    <tr>
+
+                        <td>
+                            <strong>NC-002</strong>
+                        </td>
+
+                        <td>
+                            <strong>
+                                Acabado superficial incorrecto
+                            </strong>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Acabado diferente al especificado por el cliente.
+                            </small>
+                        </td>
+
+                        <td>
+                            Inspección
+                        </td>
+
+                        <td>
+                            María Fernández
+                        </td>
+
+                        <td>
+                            30/11/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                Alta
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                En análisis
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-primary me-1"
+                               title="Ver detalle">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'editar_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-secondary"
+                               title="Editar">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- NC 003 -->
+                    <tr>
+
+                        <td>
+                            <strong>NC-003</strong>
+                        </td>
+
+                        <td>
+                            <strong>
+                                Error en documentación de pieza
+                            </strong>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Información incorrecta en el documento de inspección.
+                            </small>
+                        </td>
+
+                        <td>
+                            Calidad
+                        </td>
+
+                        <td>
+                            José Vargas
+                        </td>
+
+                        <td>
+                            25/11/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-secondary">
+                                Baja
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Cerrada
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-primary me-1"
+                               title="Ver detalle">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'editar_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-secondary"
+                               title="Editar">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <!-- NC 004 -->
+                    <tr>
+
+                        <td>
+                            <strong>NC-004</strong>
+                        </td>
+
+                        <td>
+                            <strong>
+                                Instrumento pendiente de calibración
+                            </strong>
+
+                            <br>
+
+                            <small class="text-muted">
+                                Equipo identificado con calibración próxima a vencer.
+                            </small>
+                        </td>
+
+                        <td>
+                            Metrología
+                        </td>
+
+                        <td>
+                            Carlos Rodríguez
+                        </td>
+
+                        <td>
+                            20/11/2026
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Media
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                En análisis
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-primary me-1"
+                               title="Ver detalle">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'editar_no_conformidad' %}"
+                               class="btn btn-sm btn-outline-secondary"
+                               title="Editar">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PIE DE TABLA -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+
+            <small class="text-muted">
+                Mostrando 4 de 24 No Conformidades
+            </small>
+
+
+            <nav>
+
+                <ul class="pagination pagination-sm mb-0">
+
+                    <li class="page-item disabled">
+
+                        <a class="page-link" href="#">
+                            Anterior
+                        </a>
+
+                    </li>
+
+                    <li class="page-item active">
+
+                        <a class="page-link" href="#">
+                            1
+                        </a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link" href="#">
+                            2
+                        </a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link" href="#">
+                            3
+                        </a>
+
+                    </li>
+
+                    <li class="page-item">
+
+                        <a class="page-link" href="#">
+                            Siguiente
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,415 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Hallazgos de Auditoría | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'detalle_auditoria' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver al detalle de la auditoría
+
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Hallazgos de Auditoría
+        </h2>
+
+        <p class="text-muted mb-0">
+            AUD-017 · Auditoría del sistema de calidad
+        </p>
+
+    </div>
+
+
+    <button class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#nuevoHallazgo">
+
+        <i class="bi bi-plus-circle me-1"></i>
+        Registrar hallazgo
+
+    </button>
+
+</div>
+
+
+<!-- RESUMEN -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Total hallazgos
+                </small>
+
+                <h2 class="mt-2">
+                    3
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    No conformidades
+                </small>
+
+                <h2 class="mt-2 text-danger">
+                    1
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Observaciones
+                </small>
+
+                <h2 class="mt-2 text-warning">
+                    1
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Oportunidades
+                </small>
+
+                <h2 class="mt-2 text-primary">
+                    1
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HALLAZGOS -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Hallazgos registrados
+        </h5>
+
+        <small class="text-muted">
+            Situaciones identificadas durante la evaluación.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Código</th>
+                        <th>Descripción</th>
+                        <th>Tipo</th>
+                        <th>Área</th>
+                        <th>Evidencia</th>
+                        <th>Estado</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <strong>HAL-001</strong>
+                        </td>
+
+                        <td>
+                            Registro de inspección incompleto.
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                No conformidad
+                            </span>
+                        </td>
+
+                        <td>
+                            Calidad
+                        </td>
+
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-paperclip"></i>
+                                evidencia_01.pdf
+                            </button>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Registrado
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>HAL-002</strong>
+                        </td>
+
+                        <td>
+                            Registro manual sin firma de revisión.
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Observación
+                            </span>
+                        </td>
+
+                        <td>
+                            Calidad
+                        </td>
+
+                        <td>
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-image"></i>
+                                registro.jpg
+                            </button>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Registrado
+                            </span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>HAL-003</strong>
+                        </td>
+
+                        <td>
+                            Digitalizar el control de documentos revisados.
+                        </td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                Oportunidad
+                            </span>
+                        </td>
+
+                        <td>
+                            Calidad
+                        </td>
+
+                        <td>
+                            —
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Registrado
+                            </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL NUEVO HALLAZGO -->
+
+<div class="modal fade"
+     id="nuevoHallazgo"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Registrar Hallazgo
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Tipo de hallazgo
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>No conformidad</option>
+                            <option>Observación</option>
+                            <option>Oportunidad de mejora</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Área relacionada
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>Calidad</option>
+                            <option>Producción</option>
+                            <option>Inspección</option>
+                            <option>Metrología</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            Descripción del hallazgo
+                        </label>
+
+                        <textarea class="form-control"
+                                  rows="4"
+                                  placeholder="Describa la situación identificada."></textarea>
+
+                    </div>
+
+
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            Evidencia
+                        </label>
+
+                        <input type="file"
+                               class="form-control">
+
+                        <small class="text-muted">
+                            Puede adjuntar documentación o evidencia relacionada.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+
+                <button class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    <i class="bi bi-check-lg me-1"></i>
+                    Registrar hallazgo
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

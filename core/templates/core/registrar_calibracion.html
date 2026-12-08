@@ -1,0 +1,295 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Registrar Calibración | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'equipos' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Equipos
+
+    </a>
+
+</div>
+
+
+<div class="mb-4">
+
+    <h2 class="mb-1">
+        Registrar Calibración
+    </h2>
+
+    <p class="text-muted">
+        Registre el resultado de una calibración realizada a un equipo de medición.
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    Datos de la Calibración
+                </h5>
+
+                <small class="text-muted">
+                    Complete la información correspondiente al proceso de calibración.
+                </small>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Equipo
+                        </label>
+
+                        <select class="form-select">
+
+                            <option selected>
+                                MIC-004 · Micrómetro Digital
+                            </option>
+
+                            <option>
+                                MIC-003 · Micrómetro Exterior
+                            </option>
+
+                            <option>
+                                CAL-001 · Calibrador Vernier
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Fecha de calibración
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               value="2026-12-07">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Próxima calibración
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               value="2027-06-07">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Resultado
+                        </label>
+
+                        <select class="form-select">
+                            <option selected>Aprobado</option>
+                            <option>Rechazado</option>
+                            <option>Requiere ajuste</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Responsable
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="Carlos Rodríguez">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Certificado
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Ej. CERT-2026-145">
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+                            Adjuntar certificado
+                        </label>
+
+                        <input type="file"
+                               class="form-control">
+
+                    </div>
+
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+                            Observaciones
+                        </label>
+
+                        <textarea class="form-control"
+                                  rows="3"
+                                  placeholder="Resultados u observaciones de la calibración."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a href="{% url 'equipos' %}"
+                       class="btn btn-light">
+                        Cancelar
+                    </a>
+
+
+                    <button class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#calibracionRegistrada">
+
+                        <i class="bi bi-check-circle me-1"></i>
+                        Registrar calibración
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body p-4">
+
+                <h5>
+                    MIC-004
+                </h5>
+
+                <p class="text-muted">
+                    Micrómetro Digital
+                </p>
+
+                <hr>
+
+                <small class="text-muted">
+                    Marca / Modelo
+                </small>
+
+                <p class="fw-bold">
+                    Mitutoyo / 293-340
+                </p>
+
+                <small class="text-muted">
+                    Estado actual
+                </small>
+
+                <p>
+                    <span class="badge bg-success">
+                        Disponible
+                    </span>
+                </p>
+
+                <small class="text-muted">
+                    Calibración actual
+                </small>
+
+                <p>
+                    <span class="badge bg-success">
+                        Vigente
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="calibracionRegistrada"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-patch-check-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Calibración registrada
+                </h4>
+
+                <p class="text-muted">
+                    La información de calibración fue registrada correctamente.
+                </p>
+
+                <a href="{% url 'historial_equipo' %}"
+                   class="btn btn-primary">
+                    Ver historial
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

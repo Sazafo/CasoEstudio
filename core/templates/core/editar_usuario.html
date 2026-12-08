@@ -1,0 +1,277 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Editar Usuario | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'usuarios' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Usuarios
+
+    </a>
+
+</div>
+
+
+<div class="mb-4">
+
+    <h2 class="mb-1">
+        Editar Usuario
+    </h2>
+
+    <p class="text-muted">
+        Actualice la información, rol o estado del usuario.
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+    <div class="col-md-8">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5>
+                    Información del usuario
+                </h5>
+
+            </div>
+
+
+            <div class="card-body p-4">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Nombre completo
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="María González">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input type="email"
+                               class="form-control"
+                               value="maria.gonzalez@mip.com">
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Área
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>Administración</option>
+
+                            <option selected>
+                                Calidad
+                            </option>
+
+                            <option>Producción</option>
+                            <option>Inspección</option>
+                            <option>Metrología</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Rol
+                        </label>
+
+                        <select class="form-select">
+
+                            <option>
+                                Administrador
+                            </option>
+
+                            <option selected>
+                                Encargado de Calidad
+                            </option>
+
+                            <option>
+                                Inspector
+                            </option>
+
+                            <option>
+                                Colaborador
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-4">
+
+
+                <div class="d-flex justify-content-end">
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            data-bs-toggle="modal"
+                            data-bs-target="#cambiosGuardados">
+
+                        <i class="bi bi-check-lg me-1"></i>
+                        Guardar cambios
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ESTADO -->
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5>
+                    Estado de la cuenta
+                </h5>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <strong>Usuario activo</strong>
+
+                        <p class="text-muted mb-0">
+                            Puede ingresar al sistema.
+                        </p>
+                    </div>
+
+                    <div class="form-check form-switch">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               checked>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5>
+                    Información de acceso
+                </h5>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <small class="text-muted">
+                    Último acceso
+                </small>
+
+                <p class="fw-bold">
+                    07/12/2026 - 08:42
+                </p>
+
+
+                <small class="text-muted">
+                    Fecha de registro
+                </small>
+
+                <p class="fw-bold mb-0">
+                    14/08/2026
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="cambiosGuardados"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Cambios guardados
+                </h4>
+
+                <p class="text-muted">
+                    La información del usuario fue actualizada correctamente.
+                </p>
+
+                <a href="{% url 'usuarios' %}"
+                   class="btn btn-primary">
+
+                    Volver a usuarios
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

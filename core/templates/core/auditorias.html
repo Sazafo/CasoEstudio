@@ -1,0 +1,463 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Auditorías | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">Gestión de Auditorías</h2>
+
+        <p class="text-muted mb-0">
+            Planificación, consulta y seguimiento de las auditorías de calidad.
+        </p>
+    </div>
+
+    <a href="{% url 'nueva_auditoria' %}"
+       class="btn btn-primary">
+
+        <i class="bi bi-plus-circle me-1"></i>
+        Nueva auditoría
+
+    </a>
+
+</div>
+
+
+<!-- INDICADORES -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between">
+
+                    <div>
+
+                        <small class="text-muted">
+                            Total auditorías
+                        </small>
+
+                        <h2 class="mt-2 mb-0">
+                            18
+                        </h2>
+
+                    </div>
+
+                    <div class="fs-2 text-primary">
+                        <i class="bi bi-clipboard-check"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Programadas
+                </small>
+
+                <h2 class="mt-2 mb-0 text-primary">
+                    4
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    En ejecución
+                </small>
+
+                <h2 class="mt-2 mb-0 text-warning">
+                    2
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <small class="text-muted">
+                    Finalizadas
+                </small>
+
+                <h2 class="mt-2 mb-0 text-success">
+                    12
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FILTROS -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body p-4">
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Buscar auditoría
+                </label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input type="text"
+                           class="form-control"
+                           placeholder="Código, proceso o responsable">
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Estado
+                </label>
+
+                <select class="form-select">
+
+                    <option>Todos los estados</option>
+                    <option>Programada</option>
+                    <option>En ejecución</option>
+                    <option>Finalizada</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">
+                    Proceso
+                </label>
+
+                <select class="form-select">
+
+                    <option>Todos los procesos</option>
+                    <option>Producción</option>
+                    <option>Calidad</option>
+                    <option>Inspección</option>
+                    <option>Metrología</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-2">
+
+                <button class="btn btn-outline-primary w-100">
+                    Filtrar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLA -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Auditorías registradas
+        </h5>
+
+        <small class="text-muted">
+            Historial y auditorías programadas en el sistema.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Código</th>
+                        <th>Auditoría</th>
+                        <th>Proceso</th>
+                        <th>Fecha</th>
+                        <th>Responsable</th>
+                        <th>Estado</th>
+                        <th>Hallazgos</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <strong>AUD-018</strong>
+                        </td>
+
+                        <td>
+                            Auditoría de proceso productivo
+                        </td>
+
+                        <td>
+                            Producción
+                        </td>
+
+                        <td>
+                            15/12/2026
+                        </td>
+
+                        <td>
+                            José Ramírez
+                        </td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                Programada
+                            </span>
+                        </td>
+
+                        <td>
+                            —
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_auditoria' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'editar_auditoria' %}"
+                               class="btn btn-sm btn-outline-secondary">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>AUD-017</strong>
+                        </td>
+
+                        <td>
+                            Auditoría del sistema de calidad
+                        </td>
+
+                        <td>
+                            Calidad
+                        </td>
+
+                        <td>
+                            07/12/2026
+                        </td>
+
+                        <td>
+                            María González
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                En ejecución
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                3
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_auditoria' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'hallazgos_auditoria' %}"
+                               class="btn btn-sm btn-outline-warning">
+
+                                <i class="bi bi-clipboard-plus"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>AUD-016</strong>
+                        </td>
+
+                        <td>
+                            Auditoría de equipos de medición
+                        </td>
+
+                        <td>
+                            Metrología
+                        </td>
+
+                        <td>
+                            02/12/2026
+                        </td>
+
+                        <td>
+                            Carlos Rodríguez
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Finalizada
+                            </span>
+                        </td>
+
+                        <td>
+                            2
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_auditoria' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>AUD-015</strong>
+                        </td>
+
+                        <td>
+                            Auditoría de inspección final
+                        </td>
+
+                        <td>
+                            Inspección
+                        </td>
+
+                        <td>
+                            25/11/2026
+                        </td>
+
+                        <td>
+                            José Ramírez
+                        </td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Finalizada
+                            </span>
+                        </td>
+
+                        <td>
+                            1
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_auditoria' %}"
+                               class="btn btn-sm btn-outline-primary">
+
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,324 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Perfil de Competencias | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'competencias' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Competencias
+
+    </a>
+
+</div>
+
+
+<div class="row g-4">
+
+    <!-- PERFIL -->
+
+    <div class="col-md-4">
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-body text-center p-4">
+
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width:80px;height:80px;font-size:28px;font-weight:bold;">
+
+                    AV
+
+                </div>
+
+
+                <h4 class="mb-1">
+                    Andrea Vargas
+                </h4>
+
+                <p class="text-muted">
+                    Colaboradora de Producción
+                </p>
+
+                <hr>
+
+
+                <div class="text-start">
+
+                    <small class="text-muted">
+                        Área
+                    </small>
+
+                    <p class="fw-bold">
+                        Producción
+                    </p>
+
+
+                    <small class="text-muted">
+                        Estado
+                    </small>
+
+                    <p>
+                        <span class="badge bg-success">
+                            Activa
+                        </span>
+                    </p>
+
+
+                    <small class="text-muted">
+                        Competencias registradas
+                    </small>
+
+                    <p class="fw-bold">
+                        3
+                    </p>
+
+
+                    <small class="text-muted">
+                        Capacitaciones completadas
+                    </small>
+
+                    <p class="fw-bold mb-0">
+                        5
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFORMACIÓN -->
+
+    <div class="col-md-8">
+
+
+        <!-- COMPETENCIAS -->
+
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    Perfil de Competencias
+                </h5>
+
+                <small class="text-muted">
+                    Competencias técnicas registradas para la colaboradora.
+                </small>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <strong>
+                            Interpretación de planos
+                        </strong>
+
+                        <span class="badge bg-primary">
+                            Intermedio
+                        </span>
+
+                    </div>
+
+                    <div class="progress"
+                         style="height:8px;">
+
+                        <div class="progress-bar"
+                             style="width:70%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mb-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <strong>
+                            Control dimensional
+                        </strong>
+
+                        <span class="badge bg-success">
+                            Avanzado
+                        </span>
+
+                    </div>
+
+                    <div class="progress"
+                         style="height:8px;">
+
+                        <div class="progress-bar"
+                             style="width:90%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="d-flex justify-content-between mb-2">
+
+                        <strong>
+                            Gestión de calidad
+                        </strong>
+
+                        <span class="badge bg-secondary">
+                            Básico
+                        </span>
+
+                    </div>
+
+                    <div class="progress"
+                         style="height:8px;">
+
+                        <div class="progress-bar"
+                             style="width:40%;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CAPACITACIONES -->
+
+        <div class="card border-0 shadow-sm">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h5 class="mb-1">
+                    Historial de Capacitaciones
+                </h5>
+
+                <small class="text-muted">
+                    Formación asociada al desarrollo de competencias.
+                </small>
+
+            </div>
+
+
+            <div class="card-body px-4">
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+                                <th>Capacitación</th>
+                                <th>Fecha</th>
+                                <th>Resultado</th>
+                                <th>Calificación</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    Interpretación de planos
+                                </td>
+
+                                <td>
+                                    07/12/2026
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        Aprobado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    92%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Control dimensional
+                                </td>
+
+                                <td>
+                                    15/10/2026
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        Aprobado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    88%
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Seguridad en planta
+                                </td>
+
+                                <td>
+                                    20/08/2026
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        Aprobado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    95%
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

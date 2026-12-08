@@ -1,0 +1,428 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Roles y Permisos | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'usuarios' %}"
+       class="text-decoration-none">
+
+        <i class="bi bi-arrow-left"></i>
+        Volver a Usuarios
+
+    </a>
+
+</div>
+
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="mb-1">
+            Roles y Permisos
+        </h2>
+
+        <p class="text-muted mb-0">
+            Configure los niveles de acceso de los usuarios del sistema.
+        </p>
+
+    </div>
+
+
+    <button class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#nuevoRol">
+
+        <i class="bi bi-plus-circle me-1"></i>
+        Nuevo rol
+
+    </button>
+
+</div>
+
+
+<!-- ROLES -->
+
+<div class="row g-4 mb-4">
+
+
+    <div class="col-md-3">
+
+        <div class="card border-primary shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-2 text-primary mb-3">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <h5>
+                    Administrador
+                </h5>
+
+                <p class="text-muted">
+                    Acceso completo a la administración y configuración del sistema.
+                </p>
+
+                <span class="badge bg-primary">
+                    2 usuarios
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-2 text-info mb-3">
+                    <i class="bi bi-patch-check"></i>
+                </div>
+
+                <h5>
+                    Encargado de Calidad
+                </h5>
+
+                <p class="text-muted">
+                    Gestiona No Conformidades, auditorías e indicadores de calidad.
+                </p>
+
+                <span class="badge bg-info text-dark">
+                    3 usuarios
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-2 text-warning mb-3">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <h5>
+                    Inspector
+                </h5>
+
+                <p class="text-muted">
+                    Registra inspecciones y consulta información relacionada.
+                </p>
+
+                <span class="badge bg-warning text-dark">
+                    4 usuarios
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-3">
+
+        <div class="card border-0 shadow-sm h-100">
+
+            <div class="card-body">
+
+                <div class="fs-2 text-secondary mb-3">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <h5>
+                    Colaborador
+                </h5>
+
+                <p class="text-muted">
+                    Acceso limitado a las funciones asignadas.
+                </p>
+
+                <span class="badge bg-secondary">
+                    3 usuarios
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MATRIZ -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Matriz de Permisos
+        </h5>
+
+        <small class="text-muted">
+            Permisos asignados actualmente a cada rol.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle text-center">
+
+                <thead>
+
+                    <tr>
+
+                        <th class="text-start">
+                            Módulo
+                        </th>
+
+                        <th>
+                            Administrador
+                        </th>
+
+                        <th>
+                            Calidad
+                        </th>
+
+                        <th>
+                            Inspector
+                        </th>
+
+                        <th>
+                            Colaborador
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td class="text-start">
+                            Dashboard
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            No Conformidades
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            Análisis Inteligente
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>—</td>
+                        <td>—</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            Auditorías
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>—</td>
+                        <td>—</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            Inspecciones
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>—</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            Equipos y Calibración
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>—</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            Capacitaciones
+                        </td>
+
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+                        <td>✓</td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td class="text-start">
+                            Usuarios y Roles
+                        </td>
+
+                        <td>✓</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="alert alert-light border mt-3">
+
+            <i class="bi bi-info-circle text-primary me-2"></i>
+
+            Los permisos determinan qué módulos puede consultar o gestionar
+            cada rol dentro del sistema.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NUEVO ROL -->
+
+<div class="modal fade"
+     id="nuevoRol"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Crear nuevo rol
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <label class="form-label">
+                    Nombre del rol
+                </label>
+
+                <input type="text"
+                       class="form-control mb-3"
+                       placeholder="Ej. Supervisor">
+
+
+                <label class="form-label">
+                    Descripción
+                </label>
+
+                <textarea class="form-control"
+                          rows="3"
+                          placeholder="Descripción del rol"></textarea>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="btn btn-light"
+                        data-bs-dismiss="modal">
+
+                    Cancelar
+
+                </button>
+
+                <button class="btn btn-primary"
+                        data-bs-dismiss="modal">
+
+                    Crear rol
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

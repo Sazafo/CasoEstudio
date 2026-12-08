@@ -1,0 +1,223 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Nueva Inspección | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <a href="{% url 'inspecciones' %}" class="text-decoration-none">
+        <i class="bi bi-arrow-left"></i>
+        Volver a Inspecciones
+    </a>
+
+</div>
+
+
+<div class="mb-4">
+
+    <h2 class="mb-1">Registrar Inspección</h2>
+
+    <p class="text-muted">
+        Documente una nueva evaluación de calidad realizada sobre una pieza.
+    </p>
+
+</div>
+
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">
+            Información de la inspección
+        </h5>
+
+        <small class="text-muted">
+            Complete los datos requeridos para iniciar la evaluación.
+        </small>
+
+    </div>
+
+
+    <div class="card-body p-4">
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    ID de inspección
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       value="INS-037">
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    ID de pieza
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. PZ-1046">
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">
+                    Fecha de inspección
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       value="2026-12-07">
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Inspector de calidad
+                </label>
+
+                <select class="form-select">
+
+                    <option selected>
+                        José Ramírez
+                    </option>
+
+                    <option>
+                        Andrea Vargas
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <label class="form-label">
+                    Tipo de inspección
+                </label>
+
+                <select class="form-select">
+
+                    <option selected disabled>
+                        Seleccione
+                    </option>
+
+                    <option>Inspección dimensional</option>
+                    <option>Inspección visual</option>
+                    <option>Inspección final</option>
+                    <option>Inspección de recepción</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-12">
+
+                <label class="form-label">
+                    Descripción
+                </label>
+
+                <textarea class="form-control"
+                          rows="3"
+                          placeholder="Descripción de la evaluación que será realizada."></textarea>
+
+            </div>
+
+
+            <div class="col-md-12">
+
+                <label class="form-label">
+                    Observaciones iniciales
+                </label>
+
+                <textarea class="form-control"
+                          rows="3"
+                          placeholder="Ingrese observaciones adicionales."></textarea>
+
+            </div>
+
+        </div>
+
+
+        <hr class="my-4">
+
+
+        <div class="d-flex justify-content-end gap-2">
+
+            <a href="{% url 'inspecciones' %}"
+               class="btn btn-light">
+                Cancelar
+            </a>
+
+
+            <button type="button"
+                    class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#inspeccionRegistrada">
+
+                <i class="bi bi-check-circle me-1"></i>
+                Registrar inspección
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="modal fade"
+     id="inspeccionRegistrada"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center p-5">
+
+                <i class="bi bi-check-circle-fill text-success"
+                   style="font-size:55px;"></i>
+
+                <h4 class="mt-3">
+                    Inspección registrada
+                </h4>
+
+                <p class="text-muted">
+                    La inspección fue registrada correctamente.
+                </p>
+
+                <a href="{% url 'resultado_inspeccion' %}"
+                   class="btn btn-primary">
+
+                    Continuar con evaluación
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

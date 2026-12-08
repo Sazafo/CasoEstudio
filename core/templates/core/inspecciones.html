@@ -1,0 +1,330 @@
+{% extends 'core/base.html' %}
+
+{% block title %}
+Inspecciones de Calidad | MIP
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="mb-1">Inspecciones de Calidad</h2>
+        <p class="text-muted mb-0">
+            Registro, seguimiento e historial de las evaluaciones de calidad.
+        </p>
+    </div>
+
+    <a href="{% url 'nueva_inspeccion' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>
+        Nueva inspección
+    </a>
+
+</div>
+
+
+<!-- INDICADORES -->
+
+<div class="row g-4 mb-4">
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">Total inspecciones</small>
+                <h2 class="mt-2 mb-0">36</h2>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">Conformes</small>
+                <h2 class="mt-2 mb-0 text-success">27</h2>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">No conformes</small>
+                <h2 class="mt-2 mb-0 text-danger">6</h2>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+
+                <small class="text-muted">En proceso</small>
+                <h2 class="mt-2 mb-0 text-warning">3</h2>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- HISTORIAL INS-008 -->
+
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">Historial de Inspecciones</h5>
+
+        <small class="text-muted">
+            Consulte las evaluaciones realizadas y filtre la información registrada.
+        </small>
+
+    </div>
+
+    <div class="card-body p-4">
+
+        <div class="row g-3">
+
+            <div class="col-md-3">
+
+                <label class="form-label">ID de pieza</label>
+
+                <input type="text"
+                       class="form-control"
+                       placeholder="Ej. PZ-1045">
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">Fecha inicial</label>
+
+                <input type="date" class="form-control">
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">Fecha final</label>
+
+                <input type="date" class="form-control">
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <label class="form-label">Resultado</label>
+
+                <select class="form-select">
+                    <option>Todos</option>
+                    <option>Conforme</option>
+                    <option>No conforme</option>
+                    <option>En proceso</option>
+                </select>
+
+            </div>
+
+
+            <div class="col-12 text-end">
+
+                <button class="btn btn-outline-primary">
+                    <i class="bi bi-search me-1"></i>
+                    Consultar historial
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- TABLA -->
+
+<div class="card border-0 shadow-sm">
+
+    <div class="card-header bg-white border-0 pt-4 px-4">
+
+        <h5 class="mb-1">Inspecciones registradas</h5>
+
+        <small class="text-muted">
+            Evaluaciones de calidad realizadas sobre las piezas.
+        </small>
+
+    </div>
+
+
+    <div class="card-body px-4">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Pieza</th>
+                        <th>Fecha</th>
+                        <th>Inspector</th>
+                        <th>Equipo</th>
+                        <th>Resultado</th>
+                        <th>NC asociada</th>
+                        <th class="text-center">Acciones</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td><strong>INS-036</strong></td>
+                        <td>PZ-1045</td>
+                        <td>07/12/2026</td>
+                        <td>José Ramírez</td>
+                        <td>MIC-004</td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                No conforme
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-danger">
+                                NC-024
+                            </span>
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_inspeccion' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'resultado_inspeccion' %}"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-rulers"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td><strong>INS-035</strong></td>
+                        <td>PZ-1044</td>
+                        <td>06/12/2026</td>
+                        <td>José Ramírez</td>
+                        <td>CAL-002</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Conforme
+                            </span>
+                        </td>
+
+                        <td>—</td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_inspeccion' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td><strong>INS-034</strong></td>
+                        <td>PZ-1043</td>
+                        <td>05/12/2026</td>
+                        <td>Andrea Vargas</td>
+                        <td>MIC-003</td>
+
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                En proceso
+                            </span>
+                        </td>
+
+                        <td>—</td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_inspeccion' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                            <a href="{% url 'editar_inspeccion' %}"
+                               class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td><strong>INS-033</strong></td>
+                        <td>PZ-1042</td>
+                        <td>04/12/2026</td>
+                        <td>José Ramírez</td>
+                        <td>MIC-004</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                Conforme
+                            </span>
+                        </td>
+
+                        <td>—</td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'detalle_inspeccion' %}"
+                               class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
